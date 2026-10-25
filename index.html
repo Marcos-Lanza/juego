@@ -2,640 +2,1733 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎵 TonalQuiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Olivo Vivo · Juegos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Nunito',sans-serif;background:#0d0d1a;min-height:100vh;display:flex;align-items:center;justify-content:center;color:white;overflow-x:hidden;}
-  .bg-orbs{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
-  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18;animation:floatOrb 12s ease-in-out infinite alternate;}
-  .orb1{width:400px;height:400px;background:#7c3aed;top:-100px;left:-100px;}
-  .orb2{width:350px;height:350px;background:#db2777;top:50%;right:-80px;animation-delay:3s;}
-  .orb3{width:300px;height:300px;background:#0ea5e9;bottom:-80px;left:30%;animation-delay:6s;}
-  @keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,40px) scale(1.1)}}
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600;700;800&display=swap');
 
-  .container{position:relative;z-index:1;width:100%;max-width:700px;padding:20px;}
-  .screen{display:none;}.screen.active{display:block;}
-  .card{background:rgba(255,255,255,0.05);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,0.1);border-radius:28px;padding:36px;box-shadow:0 30px 60px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.1);}
+:root{
+  --cream: #F1E9D8;
+  --paper: #FAF6EC;
+  --ink: #2C2A1F;
+  --ink-soft: #5A5641;
+  --olive-deep: #333D1C;
+  --olive: #4B5A26;
+  --olive-mid: #6B7A3C;
+  --olive-soft: #9AA96B;
+  --orange: #EC9227;
+  --orange-deep: #C96A1F;
+  --terracotta: #B5623E;
+  --white: #FFFDF8;
+  --line: rgba(51,61,28,0.16);
+  --shadow: 0 18px 40px -18px rgba(43,42,31,0.35);
+}
 
-  /* ── MENÚ PRINCIPAL ── */
-  .logo{text-align:center;font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px;}
-  .tagline{text-align:center;color:rgba(255,255,255,0.4);font-size:0.88rem;margin-bottom:32px;}
-  .games-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:0;}
-  .game-card{border-radius:20px;padding:22px 24px;cursor:pointer;border:2px solid transparent;transition:all 0.3s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:18px;}
-  .game-card:hover{transform:translateY(-4px) scale(1.01);}
-  .game-card.g1{background:linear-gradient(135deg,rgba(124,58,237,0.25),rgba(167,139,250,0.1));border-color:rgba(167,139,250,0.4);}
-  .game-card.g1:hover{box-shadow:0 12px 30px rgba(124,58,237,0.35);}
-  .game-card.g2{background:linear-gradient(135deg,rgba(236,72,153,0.25),rgba(251,113,133,0.1));border-color:rgba(251,113,133,0.4);}
-  .game-card.g2:hover{box-shadow:0 12px 30px rgba(236,72,153,0.35);}
-  .game-card.g3{background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(56,189,248,0.1));border-color:rgba(56,189,248,0.4);}
-  .game-card.g3:hover{box-shadow:0 12px 30px rgba(14,165,233,0.35);}
-  .game-icon{font-size:2.8rem;flex-shrink:0;}
-  .game-info{flex:1;}
-  .game-title{font-size:1.1rem;font-weight:900;margin-bottom:4px;}
-  .game-desc{font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.5;}
-  .game-arrow{font-size:1.4rem;opacity:0.5;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(154,169,107,0.35), transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(236,146,39,0.18), transparent 45%),
+    radial-gradient(rgba(75,90,38,0.08) 1px, transparent 1px);
+  background-size: auto, auto, 20px 20px;
+  background-color: var(--cream);
+  font-family:'Work Sans', -apple-system, sans-serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+  position:relative;
+  overflow-x:hidden;
+}
 
-  /* ── SELECTOR DE NIVEL ── */
-  .back-btn{background:none;border:1px solid rgba(255,255,255,0.2);border-radius:50px;color:rgba(255,255,255,0.6);font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:700;padding:7px 16px;cursor:pointer;transition:all 0.2s;margin-bottom:24px;}
-  .back-btn:hover{border-color:rgba(255,255,255,0.5);color:white;}
-  .sel-title{font-size:1.6rem;font-weight:900;margin-bottom:6px;}
-  .sel-sub{color:rgba(255,255,255,0.45);font-size:0.85rem;margin-bottom:28px;}
-  .lvl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
-  .lvl-btn{padding:22px 10px;border:none;border-radius:20px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.85rem;transition:all 0.3s cubic-bezier(.34,1.56,.64,1);}
-  .lvl-btn:hover{transform:translateY(-5px) scale(1.03);}
-  .lvl-btn.easy{background:linear-gradient(135deg,#059669,#34d399);color:#fff;box-shadow:0 8px 25px rgba(52,211,153,0.35);}
-  .lvl-btn.medium{background:linear-gradient(135deg,#d97706,#fbbf24);color:#1a1a2e;box-shadow:0 8px 25px rgba(251,191,36,0.35);}
-  .lvl-btn.hard{background:linear-gradient(135deg,#be123c,#f43f5e);color:#fff;box-shadow:0 8px 25px rgba(244,63,94,0.35);}
-  .lvl-icon{font-size:2rem;display:block;margin-bottom:8px;}
-  .lvl-name{display:block;font-size:1rem;}
-  .lvl-desc{font-size:0.65rem;font-weight:600;opacity:0.8;display:block;margin-top:4px;}
+.branch{position:fixed; pointer-events:none; opacity:0.5; z-index:0;}
+.branch.tl{top:-18px; left:-24px; width:150px; transform:rotate(-18deg);}
+.branch.br{bottom:-18px; right:-24px; width:170px; transform:rotate(162deg);}
 
-  /* ── HUD ── */
-  .hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
-  .hud-pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:7px 16px;font-size:0.82rem;font-weight:700;}
-  .hud-pill .val{color:#fbbf24;}
-  .progress-bar{width:100%;height:7px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-bottom:22px;}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#ec4899);border-radius:10px;transition:width 0.5s ease;}
-  .q-label{font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;}
+.app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:460px;
+  background:var(--paper);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  overflow:hidden;
+  min-height:600px;
+  display:flex;
+  flex-direction:column;
+}
+.app::before{
+  content:"";
+  position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg, var(--olive-deep), var(--olive-mid), var(--orange));
+  z-index:3;
+}
 
-  /* ── JUEGO 1: ADIVINA LA ESCALA ── */
-  .scale-display{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;justify-content:center;}
-  .note-card{background:rgba(255,255,255,0.07);border:2px solid rgba(255,255,255,0.12);border-radius:18px;padding:16px 18px;text-align:center;min-width:76px;transition:all 0.3s;position:relative;}
-  .note-card .note-name{font-size:1.4rem;font-weight:900;display:block;}
-  .note-card .revealed-degree{font-size:0.6rem;color:#fbbf24;font-weight:800;margin-top:5px;display:none;letter-spacing:0.5px;}
-  .note-card.degree-shown .revealed-degree{display:block;animation:fadeIn 0.3s ease;}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+/* ---------- header ---------- */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 20px 14px;
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 14px -12px rgba(43,42,31,0.3);
+  position:relative;
+  z-index:2;
+}
+.logo-wrap{ display:flex; align-items:center; gap:9px; }
+.logo-mark{ width:30px; height:30px; flex:none; }
+.logo-word{ font-family:'Archivo Black', sans-serif; font-size:14.5px; color:var(--olive-deep); line-height:1; }
+.topbar .tag{
+  font-size:11px;
+  letter-spacing:0.06em;
+  color:var(--ink-soft);
+  font-weight:600;
+  text-align:right;
+  line-height:1.35;
+}
 
-  .hints-row{display:flex;align-items:center;gap:10px;margin:4px 0 16px;flex-wrap:wrap;}
-  .hint-btn{background:none;border:1px dashed rgba(255,255,255,0.25);border-radius:50px;color:rgba(255,255,255,0.55);font-family:'Nunito',sans-serif;font-size:0.78rem;font-weight:700;padding:7px 18px;cursor:pointer;transition:all 0.2s;}
-  .hint-btn:hover:not(:disabled){border-color:#fbbf24;color:#fbbf24;}
-  .hint-btn:disabled{opacity:0.3;cursor:not-allowed;}
-  .hint-dots{display:flex;gap:5px;}
-  .hint-dot{width:10px;height:10px;border-radius:50%;background:#fbbf24;transition:all 0.3s;}
-  .hint-dot.used{background:rgba(255,255,255,0.15);}
-  .hints-left{font-size:0.75rem;color:rgba(255,255,255,0.4);font-weight:700;}
+/* ---------- screens ---------- */
+.screen{ display:none; flex-direction:column; flex:1; padding:28px 26px 30px; }
+.screen.active{ display:flex; animation:screenIn .38s cubic-bezier(.22,.9,.35,1); }
+@keyframes screenIn{
+  0%{ opacity:0; transform:translateY(10px); }
+  100%{ opacity:1; transform:translateY(0); }
+}
 
-  /* ── JUEGO 2: GRADO → NOTA ── */
-  .big-prompt{text-align:center;margin:20px 0;}
-  .scale-name-big{font-size:1.1rem;color:rgba(255,255,255,0.5);font-weight:700;margin-bottom:6px;}
-  .degree-big{font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
-  .degree-name-big{font-size:0.9rem;color:rgba(255,255,255,0.45);margin-top:6px;}
+.link-back{
+  align-self:flex-start; font-size:12.5px; font-weight:700; color:var(--olive-mid);
+  background:none; border:none; cursor:pointer; padding:0; margin-bottom:14px;
+  display:flex; align-items:center; gap:4px;
+}
+.link-back:active{ opacity:0.6; }
 
-  /* ── JUEGO 3: ARMAR TRÍADA ── */
-  .chord-prompt{text-align:center;margin:16px 0 20px;}
-  .chord-name-big{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-  .chord-type{font-size:0.85rem;color:rgba(255,255,255,0.4);margin-top:4px;}
+/* ---------- hub ---------- */
+#hub{ text-align:left; }
+.hub-eyebrow{
+  font-size:12px; font-weight:700; letter-spacing:0.05em; color:var(--orange-deep); margin-bottom:6px;
+}
+#hub h1{
+  font-family:'Archivo Black', sans-serif; font-size:30px; line-height:1.06; margin:0 0 6px;
+  color:var(--olive-deep);
+}
+#hub .hub-sub{
+  font-size:14.5px; color:var(--ink-soft); margin:0 0 24px; line-height:1.5; max-width:340px;
+}
+.hub-cards{ display:flex; flex-direction:column; gap:14px; }
+.game-card{
+  display:flex; align-items:center; gap:14px; text-align:left;
+  background:var(--white); border:1.5px solid var(--line); border-radius:20px;
+  padding:18px 16px; cursor:pointer;
+  box-shadow:0 10px 22px -16px rgba(43,42,31,0.32), inset 0 1px 0 rgba(255,255,255,0.7);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.game-card:active{ transform:scale(0.97); }
+@media (hover:hover){
+  .game-card:hover{ transform:translateY(-2px); box-shadow:0 14px 26px -14px rgba(43,42,31,0.4); }
+}
+.gc-icon{
+  width:54px; height:54px; border-radius:15px; flex:none;
+  display:flex; align-items:center; justify-content:center; font-size:26px;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,0.12);
+}
+.game-card.g-trivia .gc-icon{ background:linear-gradient(160deg, var(--olive-mid), var(--olive-deep)); }
+.game-card.g-emoji .gc-icon{ background:linear-gradient(160deg, var(--orange), var(--orange-deep)); }
+.gc-body{ flex:1; min-width:0; }
+.gc-title{ font-family:'Archivo Black', sans-serif; font-size:16px; color:var(--olive-deep); margin-bottom:3px; }
+.gc-desc{ font-size:12px; color:var(--ink-soft); line-height:1.42; margin-bottom:8px; }
+.gc-meta{ display:flex; gap:6px; flex-wrap:wrap; }
+.gc-tag{
+  font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:100px;
+  color:var(--olive-deep); background:rgba(107,122,60,0.14); border:1px solid rgba(75,90,38,0.18);
+}
+.game-card.g-emoji .gc-tag{ color:var(--orange-deep); background:rgba(236,146,39,0.14); border-color:rgba(236,146,39,0.28); }
+.gc-arrow{ font-size:20px; color:var(--olive-soft); flex:none; }
 
-  .triad-slots{display:flex;gap:12px;justify-content:center;margin:18px 0;}
-  .triad-slot{width:80px;height:80px;border-radius:18px;border:2px dashed rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;cursor:pointer;transition:all 0.3s;position:relative;}
-  .triad-slot.filled{border-style:solid;border-color:#a78bfa;background:rgba(124,58,237,0.2);}
-  .triad-slot .slot-label{position:absolute;bottom:-20px;font-size:0.62rem;color:rgba(255,255,255,0.35);font-weight:700;white-space:nowrap;}
-  .triad-slot:hover.filled{background:rgba(244,63,94,0.2);border-color:#f43f5e;}
+.hub-history-btn{
+  margin-top:16px; width:100%;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-family:'Work Sans',sans-serif; font-weight:700; font-size:14px;
+  color:var(--olive-deep); background:rgba(75,90,38,0.08);
+  border:1.5px dashed rgba(75,90,38,0.35); border-radius:16px;
+  padding:14px 16px; cursor:pointer;
+}
+.hub-history-btn:active{ transform:scale(0.98); }
 
-  .note-pool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0;}
-  .pool-note{padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.2s;}
-  .pool-note:hover:not(.used-note){background:rgba(255,255,255,0.15);border-color:#a78bfa;transform:translateY(-2px);}
-  .pool-note.used-note{opacity:0.25;cursor:not-allowed;}
+.hub-footer{ margin-top:auto; padding-top:22px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
 
-  .check-btn{width:100%;padding:14px;border:none;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.3s;margin-top:8px;box-shadow:0 8px 25px rgba(124,58,237,0.4);}
-  .check-btn:hover{transform:translateY(-2px);}
-  .check-btn:disabled{opacity:0.4;cursor:not-allowed;}
+/* ---------- history ---------- */
+#history h1{
+  font-family:'Archivo Black', sans-serif; font-size:26px; line-height:1.08; margin:0 0 4px;
+  color:var(--olive-deep);
+}
+#history .hist-sub{ font-size:13px; color:var(--ink-soft); margin:0 0 16px; line-height:1.45; }
+.seg{
+  display:flex; background:rgba(75,90,38,0.1); border-radius:12px; padding:4px; gap:4px; margin-bottom:10px;
+}
+.seg button{
+  flex:1; border:none; background:transparent; cursor:pointer;
+  font-family:'Work Sans',sans-serif; font-weight:700; font-size:12.5px; color:var(--ink-soft);
+  padding:9px 6px; border-radius:9px;
+}
+.seg button.on{ background:var(--white); color:var(--olive-deep); box-shadow:0 4px 10px -6px rgba(43,42,31,0.4); }
+.seg.small button{ font-size:11.5px; padding:7px 4px; }
+.hist-stats{ display:flex; gap:8px; margin:4px 0 12px; }
+.hist-stats .stat{ padding:9px 6px; }
+.hist-stats .stat span{ font-size:17px; }
+#histSearch{
+  width:100%; padding:11px 14px; border-radius:12px;
+  border:1.5px solid var(--line); background:var(--white);
+  font-family:'Work Sans',sans-serif; font-size:15px; color:var(--ink);
+  margin-bottom:12px; outline:none;
+}
+#histSearch:focus{ border-color:var(--olive-mid); }
+.hist-list{
+  background:var(--white); border:1px solid var(--line); border-radius:16px;
+  max-height:380px; overflow-y:auto; padding:4px 12px;
+}
+.hist-row{
+  display:flex; align-items:center; gap:10px; padding:10px 2px;
+  border-bottom:1px solid rgba(75,90,38,0.1);
+}
+.hist-row:last-child{ border-bottom:none; }
+.hist-pos{
+  width:26px; flex:none; text-align:center; font-size:12px; font-weight:700; color:var(--ink-soft);
+}
+.hist-main{ flex:1; min-width:0; }
+.hist-name{ font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hist-meta{ font-size:11px; color:var(--ink-soft); margin-top:2px; }
+.hist-pts{ font-family:'Archivo Black', sans-serif; font-size:14px; color:var(--olive-deep); white-space:nowrap; text-align:right; }
+.hist-pts small{ display:block; font-family:'Work Sans',sans-serif; font-size:10.5px; font-weight:600; color:var(--ink-soft); }
+.hist-empty{ font-size:13px; color:var(--ink-soft); text-align:center; padding:22px 8px; }
+.hist-note{ font-size:10.5px; color:var(--ink-soft); text-align:center; margin-top:8px; }
 
-  /* ── OPCIONES COMUNES ── */
-  .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
-  .option-btn{padding:16px 12px;border:2px solid rgba(255,255,255,0.12);border-radius:16px;background:rgba(255,255,255,0.05);color:white;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s ease;text-align:center;}
-  .option-btn:hover:not(:disabled){background:rgba(255,255,255,0.12);border-color:#a78bfa;transform:translateY(-2px);box-shadow:0 6px 20px rgba(167,139,250,0.2);}
-  .option-btn.correct{background:linear-gradient(135deg,#059669,#34d399);border-color:#34d399;box-shadow:0 6px 20px rgba(52,211,153,0.4);animation:popIn 0.4s cubic-bezier(.34,1.56,.64,1);}
-  .option-btn.wrong{background:linear-gradient(135deg,#be123c,#f43f5e);border-color:#f43f5e;animation:shake 0.4s ease;}
-  @keyframes popIn{0%{transform:scale(0.95)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* ---------- start screen ---------- */
+#start{ text-align:center; justify-content:center; align-items:center; gap:6px; }
+#start .eyebrow{
+  font-size:12.5px; font-weight:700; letter-spacing:0.04em;
+  color:var(--orange-deep); margin-bottom:2px;
+}
+#start h1{
+  font-family:'Archivo Black', sans-serif;
+  font-size:32px; line-height:1.06; margin:6px 0 4px;
+  color:var(--olive-deep);
+}
+#start p.sub{
+  font-size:15px; color:var(--ink-soft); margin:0 0 20px; max-width:310px;
+  line-height:1.5;
+}
+.meta-pills{ display:flex; gap:8px; margin-bottom:26px; flex-wrap:wrap; justify-content:center; }
+.pill{
+  font-size:12px; font-weight:600; color:var(--olive-deep);
+  background:rgba(107,122,60,0.16);
+  border:1px solid rgba(75,90,38,0.25);
+  padding:6px 12px; border-radius:100px;
+}
+.field-label{
+  font-size:12.5px; font-weight:700; color:var(--olive-deep);
+  align-self:flex-start; margin-bottom:6px;
+}
+#nameInput{
+  width:100%; padding:14px 16px; border-radius:14px;
+  border:1.5px solid var(--line); background:var(--white);
+  font-family:'Work Sans',sans-serif; font-size:16px; color:var(--ink);
+  margin-bottom:18px; outline:none;
+}
+#nameInput:focus{ border-color:var(--olive-mid); }
 
-  .feedback-msg{text-align:center;font-size:1rem;font-weight:800;margin-top:16px;min-height:28px;}
-  .feedback-msg.correct{color:#34d399;}
-  .feedback-msg.wrong{color:#f43f5e;}
+.btn-primary{
+  font-family:'Work Sans',sans-serif;
+  font-weight:700; font-size:16px;
+  color:var(--white);
+  background:var(--olive-deep);
+  border:none; padding:16px 20px; border-radius:14px;
+  width:100%; cursor:pointer;
+  box-shadow:0 10px 24px -10px rgba(51,61,28,0.6);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:active{ transform:scale(0.98); }
+.btn-primary:disabled{ opacity:0.45; cursor:not-allowed; }
+#startBtn{ animation:ctaGlow 2.6s ease-in-out infinite; }
+@keyframes ctaGlow{
+  0%,100%{ box-shadow:0 10px 24px -10px rgba(51,61,28,0.6); }
+  50%{ box-shadow:0 10px 26px -6px rgba(236,146,39,0.55); }
+}
 
-  /* ── RESULTADO ── */
-  .result-emoji{font-size:5rem;text-align:center;margin-bottom:12px;animation:bounceIn 0.6s ease;}
-  @keyframes bounceIn{0%{transform:scale(0);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
-  .result-title{font-size:2rem;font-weight:900;text-align:center;margin-bottom:6px;}
-  .result-pts{text-align:center;font-size:3.5rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:12px 0;}
-  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
-  .stat-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;text-align:center;}
-  .stat-val{font-size:1.9rem;font-weight:900;color:#fbbf24;}
-  .stat-lbl{font-size:0.72rem;color:rgba(255,255,255,0.45);margin-top:4px;}
-  .result-msg{text-align:center;color:rgba(255,255,255,0.6);font-size:0.88rem;margin:8px 0 16px;}
-  .divider{height:1px;background:rgba(255,255,255,0.07);margin:20px 0;}
-  .btn-primary{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.3s;margin-top:10px;box-shadow:0 8px 25px rgba(124,58,237,0.4);}
-  .btn-primary:hover{transform:translateY(-3px);}
-  .btn-secondary{width:100%;padding:14px;border:2px solid rgba(255,255,255,0.15);border-radius:16px;background:transparent;color:rgba(255,255,255,0.7);font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:10px;}
-  .btn-secondary:hover{background:rgba(255,255,255,0.08);}
-  .badge{display:inline-block;padding:4px 14px;border-radius:50px;font-size:0.72rem;font-weight:800;letter-spacing:0.5px;}
-  .badge-easy{background:rgba(52,211,153,0.15);color:#34d399;border:1px solid rgba(52,211,153,0.4);}
-  .badge-medium{background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.4);}
-  .badge-hard{background:rgba(244,63,94,0.15);color:#f43f5e;border:1px solid rgba(244,63,94,0.4);}
+.footer-credit{
+  margin-top:22px; font-size:11.5px; color:var(--ink-soft);
+  letter-spacing:0.02em;
+}
+
+.start-joke{
+  font-size:12.5px; font-style:italic; color:var(--terracotta);
+  background:rgba(181,98,62,0.1); border:1px solid rgba(181,98,62,0.25);
+  padding:8px 14px; border-radius:12px; margin:2px 0 18px; max-width:300px;
+  text-align:center;
+}
+.start-leaderboard{
+  width:100%; background:rgba(75,90,38,0.08); border:1px solid rgba(75,90,38,0.18);
+  border-radius:16px; padding:14px 16px 12px; margin-bottom:18px; text-align:left;
+}
+.start-lb-title{
+  font-size:11px; font-weight:700; letter-spacing:0.05em; color:var(--olive-deep);
+  margin-bottom:8px; text-align:center;
+}
+
+/* ---------- quiz progress/timer ---------- */
+.level-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.level-badge{
+  font-size:12px; font-weight:700; color:var(--olive-deep);
+  background:rgba(107,122,60,0.14); border:1px solid rgba(75,90,38,0.22);
+  padding:5px 11px; border-radius:100px; white-space:nowrap;
+}
+.xp-bar{ display:flex; gap:4px; margin-bottom:12px; }
+.xp-seg{
+  flex:1; height:11px; border-radius:7px; background:rgba(75,90,38,0.14);
+  overflow:hidden; position:relative; border:1px solid rgba(75,90,38,0.16);
+}
+.xp-seg.current{ box-shadow:0 0 0 2px rgba(236,146,39,0.55); }
+.xp-fill{
+  height:100%; width:0%; border-radius:7px;
+  background:linear-gradient(90deg, var(--olive-mid), var(--orange));
+  transition:width .45s cubic-bezier(.22,.9,.35,1);
+}
+
+.level-up-overlay{
+  position:absolute; inset:0; z-index:20;
+  background:rgba(43,42,31,0.6);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease;
+}
+.level-up-overlay.show{ opacity:1; pointer-events:auto; }
+.level-up-card{
+  background:var(--paper); border-radius:22px; padding:34px 30px;
+  text-align:center; box-shadow:0 20px 44px -10px rgba(0,0,0,0.45);
+  max-width:270px;
+}
+.level-up-overlay.show .level-up-card{ animation:levelPop .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes levelPop{
+  0%{ transform:scale(0.5) rotate(-8deg); opacity:0; }
+  60%{ transform:scale(1.08) rotate(2deg); opacity:1; }
+  100%{ transform:scale(1) rotate(0deg); opacity:1; }
+}
+.level-up-emoji{ font-size:54px; margin-bottom:10px; animation:levelBounce 1s ease infinite; }
+@keyframes levelBounce{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+.level-up-eyebrow{ font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--orange-deep); margin-bottom:6px; }
+.level-up-title{ font-family:'Archivo Black', sans-serif; font-size:22px; color:var(--olive-deep); line-height:1.2; }
+
+.progress-row{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.qcount{ font-size:13px; font-weight:700; color:var(--olive-deep); white-space:nowrap; }
+.progress-track{
+  flex:1; height:6px; background:rgba(75,90,38,0.15); border-radius:100px; overflow:hidden;
+}
+.progress-fill{
+  height:100%; background:var(--olive-mid); border-radius:100px;
+  transition:width .35s ease;
+}
+.score-badge{
+  font-size:12.5px; font-weight:700; color:var(--orange-deep);
+  background:rgba(236,146,39,0.16); border:1px solid rgba(236,146,39,0.3);
+  padding:4px 10px; border-radius:100px; white-space:nowrap;
+}
+.timer-track{
+  height:5px; background:rgba(51,61,28,0.1); border-radius:100px; overflow:hidden; margin:12px 0 12px;
+}
+.timer-fill{
+  height:100%; width:100%; background:var(--orange); border-radius:100px;
+  transform-origin:left;
+}
+
+.row-tools{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; min-height:30px; }
+.streak-badge{
+  font-size:12.5px; font-weight:700; color:var(--orange-deep);
+  background:rgba(236,146,39,0.14); border:1px solid rgba(236,146,39,0.3);
+  padding:5px 11px; border-radius:100px; opacity:0; transform:scale(0.85);
+  transition:opacity .2s ease, transform .2s ease;
+}
+.streak-badge.show{ opacity:1; transform:scale(1); }
+.lifeline-btn{
+  margin-left:auto;
+  font-family:'Work Sans',sans-serif; font-weight:700; font-size:12.5px;
+  color:var(--olive-deep); background:var(--white); border:1.5px solid var(--olive-mid);
+  padding:6px 13px; border-radius:100px; cursor:pointer;
+}
+.lifeline-btn:disabled{ opacity:0.4; cursor:default; }
+.lifeline-btn:active{ transform:scale(0.96); }
+
+.points-popup{
+  position:absolute; top:-14px; right:10px;
+  font-family:'Archivo Black', sans-serif; font-size:20px;
+  color:var(--olive-deep); opacity:0; pointer-events:none;
+}
+.points-popup.show{ animation:popFloat .9s ease forwards; }
+.points-popup.pop-bad{ color:var(--terracotta); }
+@keyframes popFloat{
+  0%{ opacity:0; transform:translateY(6px) scale(0.8); }
+  25%{ opacity:1; transform:translateY(-6px) scale(1.08); }
+  75%{ opacity:1; transform:translateY(-18px) scale(1); }
+  100%{ opacity:0; transform:translateY(-30px) scale(1); }
+}
+
+.opt-hidden{ visibility:hidden; }
+
+@keyframes shakeApp{
+  10%,90%{ transform:translateX(-1px); }
+  20%,80%{ transform:translateX(2px); }
+  30%,50%,70%{ transform:translateX(-4px); }
+  40%,60%{ transform:translateX(4px); }
+}
+.app.shake{ animation:shakeApp .4s ease; }
+
+/* ---------- question ---------- */
+.qcard{
+  background:var(--white); border:1.5px solid var(--line); border-radius:18px;
+  padding:22px 20px; margin-bottom:20px; min-height:104px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 22px -16px rgba(43,42,31,0.3), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.qcard p{
+  font-family:'Work Sans', sans-serif;
+  font-weight:800; font-size:19px; line-height:1.42; color:var(--olive-deep); margin:0;
+  text-align:left; width:100%;
+}
+.qcard.emoji-mode{ min-height:120px; }
+.qcard.emoji-mode p{
+  font-size:46px; text-align:center; letter-spacing:3px; line-height:1.35; font-weight:400;
+}
+
+.options{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+.opt{
+  display:flex; align-items:center; gap:10px;
+  text-align:left; border:none; border-radius:14px; padding:14px 12px;
+  font-family:'Work Sans',sans-serif; font-weight:600; font-size:14.5px;
+  color:var(--white); cursor:pointer; min-height:78px;
+  box-shadow:0 8px 16px -10px rgba(0,0,0,0.35);
+  transition:transform .15s ease, opacity .2s ease, filter .2s ease, box-shadow .15s ease;
+}
+.opt:active{ transform:scale(0.97); }
+@media (hover:hover){
+  .opt:not([disabled]):hover{ transform:translateY(-2px); box-shadow:0 12px 20px -10px rgba(0,0,0,0.4); }
+}
+.opt .shape{ flex:none; width:18px; height:18px; }
+.opt.o0{ background:var(--olive-deep); }
+.opt.o1{ background:var(--orange-deep); }
+.opt.o2{ background:var(--olive-mid); }
+.opt.o3{ background:var(--terracotta); }
+
+.opt.correct{ outline:3px solid #dff0c8; box-shadow:0 0 0 4px rgba(75,90,38,0.25); }
+.opt.wrong{ opacity:0.55; filter:grayscale(0.3); }
+.opt[disabled]{ cursor:default; }
+
+.feedback{
+  display:none; flex-direction:column; gap:10px;
+  background:rgba(75,90,38,0.1); border:1px solid rgba(75,90,38,0.22);
+  border-radius:14px; padding:14px 16px; margin-bottom:16px; font-size:13.5px;
+  line-height:1.5; color:var(--ink);
+}
+.feedback.show{ display:flex; }
+.feedback strong{ color:var(--olive-deep); }
+.fb-top{ display:flex; align-items:flex-start; gap:10px; }
+
+.fail-sticker{
+  display:none; width:112px; max-width:52%; align-self:center;
+  filter: drop-shadow(0 8px 12px rgba(43,42,31,0.35));
+  animation:stickerPop .35s ease;
+}
+.fail-sticker svg{ width:100%; height:auto; display:block; }
+@keyframes stickerPop{
+  0%{ opacity:0; transform:scale(0.6); }
+  70%{ opacity:1; transform:scale(1.08); }
+  100%{ opacity:1; transform:scale(1); }
+}
+
+.next-wrap{ margin-top:auto; }
+
+/* ---------- end screen ---------- */
+#end{ text-align:center; justify-content:center; align-items:center; gap:4px; position:relative; }
+.medal{
+  width:74px; height:74px; border-radius:50%;
+  background:linear-gradient(160deg, var(--orange), var(--orange-deep));
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:16px; box-shadow:0 14px 26px -12px rgba(201,106,31,0.65);
+}
+#end h2{
+  font-family:'Archivo Black', sans-serif; font-size:15px; letter-spacing:0.03em;
+  color:var(--ink-soft); margin:0 0 2px; font-weight:400;
+}
+#end .score-big{
+  font-family:'Archivo Black', sans-serif; font-size:52px; color:var(--olive-deep); margin:2px 0 0;
+  line-height:1;
+}
+#end .score-sub{
+  font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.stats-row{ display:flex; gap:10px; width:100%; margin-bottom:16px; }
+.stat{
+  flex:1; background:var(--white); border:1px solid var(--line); border-radius:14px;
+  padding:10px 8px; text-align:center;
+}
+.stat span{ font-family:'Archivo Black', sans-serif; font-size:19px; color:var(--olive-deep); display:block; }
+.stat small{ font-size:10.5px; color:var(--ink-soft); font-weight:600; letter-spacing:0.02em; }
+#end .rank{
+  font-size:15px; font-weight:700; color:var(--orange-deep); margin-bottom:6px;
+}
+#end .rank-msg{
+  font-size:14px; color:var(--ink-soft); max-width:280px; line-height:1.5; margin-bottom:22px;
+}
+.leaderboard{
+  width:100%; background:rgba(75,90,38,0.08); border:1px solid rgba(75,90,38,0.18);
+  border-radius:16px; padding:16px 16px 14px; margin-bottom:18px; text-align:left;
+}
+.lb-title{
+  font-size:11.5px; font-weight:700; letter-spacing:0.05em; color:var(--olive-deep);
+  margin-bottom:10px; text-align:center;
+}
+.lb-row{
+  display:flex; align-items:center; gap:10px; padding:8px 4px;
+  border-bottom:1px solid rgba(75,90,38,0.12);
+}
+.lb-row:last-child{ border-bottom:none; }
+.lb-medal{
+  width:28px; height:28px; flex:none;
+  display:flex; align-items:center; justify-content:center;
+  font-size:19px;
+}
+.lb-name{ flex:1; font-size:13.5px; font-weight:600; color:var(--ink);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+.lb-score{ font-size:13px; font-weight:700; color:var(--olive-deep); }
+.lb-empty{ font-size:12.5px; color:var(--ink-soft); text-align:center; padding:6px 0; }
+.lb-note{ font-size:10.5px; color:var(--ink-soft); text-align:center; margin-top:8px; }
+
+.btn-ghost{
+  font-family:'Work Sans',sans-serif; font-weight:700; font-size:14.5px;
+  color:var(--olive-deep); background:transparent; border:1.5px solid var(--olive-deep);
+  padding:13px 20px; border-radius:14px; width:100%; cursor:pointer; margin-bottom:10px;
+}
+.btn-ghost.subtle{ border-color:var(--line); color:var(--ink-soft); font-weight:600; font-size:13.5px; padding:11px 20px; }
+
+.leaf{
+  position:absolute; top:-20px; font-size:18px; opacity:0;
+  animation:fall 2.6s ease-in forwards;
+}
+@keyframes fall{
+  0%{ opacity:1; transform:translateY(0) rotate(0deg); }
+  100%{ opacity:0; transform:translateY(420px) rotate(220deg); }
+}
+
+@media (max-width:380px){
+  .qcard p{ font-size:17px; }
+  .qcard.emoji-mode p{ font-size:38px; }
+  #end .score-big{ font-size:44px; }
+}
 </style>
 </head>
 <body>
-<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
-<div class="container">
 
-  <!-- ══════════════ MENÚ PRINCIPAL ══════════════ -->
-  <div class="screen active" id="screen-menu">
-    <div class="card">
-      <div class="logo">🎵 TonalQuiz</div>
-      <div class="tagline">Elige un mini juego para practicar</div>
-      <div class="games-grid">
-        <div class="game-card g1" onclick="selectGame(1)">
-          <div class="game-icon">🔍</div>
-          <div class="game-info">
-            <div class="game-title">Adivina la Escala</div>
-            <div class="game-desc">Se muestran 5 notas — identifica a qué escala mayor pertenecen. Usa ayudas para revelar grados.</div>
+<svg class="branch tl" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2 88C40 70 60 40 100 24" stroke="#4B5A26" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="30" cy="70" rx="12" ry="6" fill="#6B7A3C" transform="rotate(-30 30 70)"/>
+  <ellipse cx="55" cy="52" rx="12" ry="6" fill="#9AA96B" transform="rotate(-25 55 52)"/>
+  <ellipse cx="80" cy="36" rx="12" ry="6" fill="#6B7A3C" transform="rotate(-20 80 36)"/>
+  <ellipse cx="100" cy="24" rx="10" ry="5" fill="#333D1C" transform="rotate(-15 100 24)"/>
+</svg>
+<svg class="branch br" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2 88C40 70 60 40 100 24" stroke="#4B5A26" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="30" cy="70" rx="12" ry="6" fill="#6B7A3C" transform="rotate(-30 30 70)"/>
+  <ellipse cx="55" cy="52" rx="12" ry="6" fill="#9AA96B" transform="rotate(-25 55 52)"/>
+  <ellipse cx="80" cy="36" rx="12" ry="6" fill="#6B7A3C" transform="rotate(-20 80 36)"/>
+  <ellipse cx="100" cy="24" rx="10" ry="5" fill="#333D1C" transform="rotate(-15 100 24)"/>
+</svg>
+
+<div class="app" id="app">
+
+  <div class="topbar">
+    <div class="logo-wrap">
+      <svg class="logo-mark" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="30" cy="30" r="29" fill="#333D1C"/>
+        <path d="M14 40C22 34 26 22 40 16" stroke="#F1E9D8" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="21" cy="34" rx="6" ry="3.2" fill="#9AA96B" transform="rotate(-30 21 34)"/>
+        <ellipse cx="29" cy="26" rx="6" ry="3.2" fill="#EC9227" transform="rotate(-22 29 26)"/>
+        <ellipse cx="38" cy="18" rx="5" ry="2.6" fill="#F1E9D8" transform="rotate(-15 38 18)"/>
+      </svg>
+      <span class="logo-word">OLIVO VIVO</span>
+    </div>
+    <div class="tag">RED +13<br>IGLESIA METODISTA CQ</div>
+  </div>
+
+  <!-- HUB -->
+  <section class="screen active" id="hub">
+    <div class="hub-eyebrow">CENTRO DE JUEGOS · RED +13</div>
+    <h1>¿A qué<br>jugamos?</h1>
+    <p class="hub-sub">Elige un reto y demuestra cuánto conoces la Palabra. Tus puntos quedan en el ranking del grupo.</p>
+
+    <div class="hub-cards">
+      <button class="game-card g-trivia" data-game="trivia">
+        <div class="gc-icon">📖</div>
+        <div class="gc-body">
+          <div class="gc-title">Trivia Bíblica</div>
+          <div class="gc-desc">50 preguntas de fácil a difícil, con preguntas trampa incluidas.</div>
+          <div class="gc-meta">
+            <span class="gc-tag">50 preguntas</span>
+            <span class="gc-tag">🔥 Racha</span>
           </div>
-          <div class="game-arrow">›</div>
         </div>
-        <div class="game-card g2" onclick="selectGame(2)">
-          <div class="game-icon">🎯</div>
-          <div class="game-info">
-            <div class="game-title">Grado → Nota</div>
-            <div class="game-desc">Se da la escala y el número de grado — elige la nota correcta entre 4 opciones.</div>
+        <div class="gc-arrow">›</div>
+      </button>
+
+      <button class="game-card g-emoji" data-game="emoji">
+        <div class="gc-icon">🎭</div>
+        <div class="gc-body">
+          <div class="gc-title">Adivina el Personaje</div>
+          <div class="gc-desc">30 personajes e historias bíblicas escondidos en emojis.</div>
+          <div class="gc-meta">
+            <span class="gc-tag">30 personajes</span>
+            <span class="gc-tag">⏱️ Tiempo extra</span>
           </div>
-          <div class="game-arrow">›</div>
         </div>
-        <div class="game-card g3" onclick="selectGame(3)">
-          <div class="game-icon">🎹</div>
-          <div class="game-info">
-            <div class="game-title">Armar Tríada</div>
-            <div class="game-desc">Se muestra un acorde — selecciona las 3 notas correctas que forman su tríada.</div>
-          </div>
-          <div class="game-arrow">›</div>
-        </div>
+        <div class="gc-arrow">›</div>
+      </button>
+    </div>
+
+    <button class="hub-history-btn" id="openHistoryBtn">📜 Historial de participantes</button>
+
+    <div class="hub-footer">olivo vivo · comunidad de jóvenes</div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section class="screen" id="history">
+    <button class="link-back" id="backFromHistory">← Menú</button>
+    <h1>Historial</h1>
+    <p class="hist-sub">Todas las partidas registradas por el grupo.</p>
+
+    <div class="seg" id="histGameSeg">
+      <button data-g="trivia" class="on">📖 Trivia</button>
+      <button data-g="emoji">🎭 Emojis</button>
+    </div>
+    <div class="seg small" id="histSortSeg">
+      <button data-s="recent" class="on">Recientes</button>
+      <button data-s="score">Mejor puntaje</button>
+      <button data-s="player">Por jugador</button>
+    </div>
+
+    <div class="hist-stats">
+      <div class="stat"><span id="hsGames">0</span><small>partidas</small></div>
+      <div class="stat"><span id="hsPlayers">0</span><small>jugadores</small></div>
+      <div class="stat"><span id="hsBest">0</span><small>récord</small></div>
+    </div>
+
+    <input id="histSearch" type="search" placeholder="🔍 Buscar por nombre..." maxlength="24">
+
+    <div class="hist-list" id="histList">
+      <div class="hist-empty">Cargando historial...</div>
+    </div>
+    <div class="hist-note" id="histNote"></div>
+  </section>
+
+  <!-- START -->
+  <section class="screen" id="start">
+    <button class="link-back" id="backFromStart">← Menú</button>
+    <div class="eyebrow" id="startEyebrow">MES DE LA BIBLIA</div>
+    <h1 id="startTitle">Trivia<br>Bíblica</h1>
+    <p class="sub" id="startSub">50 preguntas, de fácil a difícil.</p>
+    <div class="meta-pills" id="metaPills"></div>
+
+    <div class="start-joke" id="startJoke">Cargando...</div>
+
+    <div class="start-leaderboard" id="startLeaderboard">
+      <div class="start-lb-title" id="startLbTitle">🏆 TOP 3 · RED +13</div>
+      <div class="lb-list" id="startLbList">
+        <div class="lb-empty">Cargando ranking...</div>
       </div>
     </div>
-  </div>
 
-  <!-- ══════════════ SELECTOR DE NIVEL ══════════════ -->
-  <div class="screen" id="screen-level">
-    <div class="card">
-      <button class="back-btn" onclick="showScreen('screen-menu')">← Volver</button>
-      <div class="sel-title" id="sel-game-title">Adivina la Escala</div>
-      <div class="sel-sub">Elige la dificultad</div>
-      <div class="lvl-grid">
-        <button class="lvl-btn easy" onclick="startGame('easy')">
-          <span class="lvl-icon">🌱</span><span class="lvl-name">Fácil</span>
-          <span class="lvl-desc" id="lvl-desc-easy">C, G, D, F, A</span>
-        </button>
-        <button class="lvl-btn medium" onclick="startGame('medium')">
-          <span class="lvl-icon">🎸</span><span class="lvl-name">Medio</span>
-          <span class="lvl-desc" id="lvl-desc-medium">Todas las mayores</span>
-        </button>
-        <button class="lvl-btn hard" onclick="startGame('hard')">
-          <span class="lvl-icon">🔥</span><span class="lvl-name">Difícil</span>
-          <span class="lvl-desc" id="lvl-desc-hard">Todas + distractores similares</span>
-        </button>
-      </div>
+    <div style="width:100%">
+      <div class="field-label">Tu nombre</div>
+      <input id="nameInput" type="text" placeholder="Escribe aquí..." maxlength="24">
     </div>
-  </div>
+    <button class="btn-primary" id="startBtn">Comenzar</button>
+    <div class="footer-credit">olivo vivo · comunidad de jóvenes</div>
+  </section>
 
-  <!-- ══════════════ JUEGO 1: ADIVINA LA ESCALA ══════════════ -->
-  <div class="screen" id="screen-g1">
-    <div class="card">
-      <div class="hud">
-        <div class="hud-pill">❓ <span class="val" id="g1-qnum">1</span>/10</div>
-        <div class="hud-pill">⭐ <span class="val" id="g1-score">0</span> pts</div>
-        <div class="hud-pill" id="g1-lives">❤️❤️❤️</div>
-        <div id="g1-badge"></div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="g1-prog" style="width:0%"></div></div>
-      <div class="q-label">🔍 ¿A qué escala mayor pertenecen estas notas?</div>
-      <div class="scale-display" id="g1-notes"></div>
-      <div class="hints-row">
-        <button class="hint-btn" id="g1-hint-btn" onclick="g1UseHint()">💡 Revelar grado</button>
-        <div class="hint-dots"><div class="hint-dot" id="g1-dot0"></div><div class="hint-dot" id="g1-dot1"></div><div class="hint-dot" id="g1-dot2"></div></div>
-        <span class="hints-left" id="g1-hints-left">3 ayudas</span>
-      </div>
-      <div class="options-grid" id="g1-options"></div>
-      <div class="feedback-msg" id="g1-feedback"></div>
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="level-row">
+      <span class="level-badge" id="levelBadge">🌱 Nivel 1</span>
     </div>
-  </div>
-
-  <!-- ══════════════ JUEGO 2: GRADO → NOTA ══════════════ -->
-  <div class="screen" id="screen-g2">
-    <div class="card">
-      <div class="hud">
-        <div class="hud-pill">❓ <span class="val" id="g2-qnum">1</span>/10</div>
-        <div class="hud-pill">⭐ <span class="val" id="g2-score">0</span> pts</div>
-        <div class="hud-pill" id="g2-lives">❤️❤️❤️</div>
-        <div id="g2-badge"></div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="g2-prog" style="width:0%"></div></div>
-      <div class="q-label">🎯 ¿Cuál es esta nota en la escala?</div>
-      <div class="big-prompt">
-        <div class="scale-name-big" id="g2-scale-name"></div>
-        <div class="degree-big" id="g2-degree"></div>
-        <div class="degree-name-big" id="g2-degree-name"></div>
-      </div>
-      <div class="options-grid" id="g2-options"></div>
-      <div class="feedback-msg" id="g2-feedback"></div>
+    <div class="xp-bar" id="xpBar"></div>
+    <div class="progress-row">
+      <span class="qcount" id="qcount">1 / 10</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="score-badge" id="scoreBadge">0 pts</span>
     </div>
-  </div>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
 
-  <!-- ══════════════ JUEGO 3: ARMAR TRÍADA ══════════════ -->
-  <div class="screen" id="screen-g3">
-    <div class="card">
-      <div class="hud">
-        <div class="hud-pill">❓ <span class="val" id="g3-qnum">1</span>/10</div>
-        <div class="hud-pill">⭐ <span class="val" id="g3-score">0</span> pts</div>
-        <div class="hud-pill" id="g3-lives">❤️❤️❤️</div>
-        <div id="g3-badge"></div>
-      </div>
-      <div class="progress-bar"><div class="progress-fill" id="g3-prog" style="width:0%"></div></div>
-      <div class="q-label">🎹 Arma la tríada de este acorde</div>
-      <div class="chord-prompt">
-        <div class="chord-name-big" id="g3-chord-name"></div>
-        <div class="chord-type" id="g3-chord-type"></div>
-      </div>
-      <div class="triad-slots">
-        <div class="triad-slot" id="slot0" onclick="removeFromSlot(0)"><span class="slot-label">Raíz</span></div>
-        <div class="triad-slot" id="slot1" onclick="removeFromSlot(1)"><span class="slot-label">3ª</span></div>
-        <div class="triad-slot" id="slot2" onclick="removeFromSlot(2)"><span class="slot-label">5ª</span></div>
-      </div>
-      <div class="note-pool" id="g3-pool"></div>
-      <button class="check-btn" id="g3-check" onclick="g3Check()" disabled>✓ Verificar tríada</button>
-      <div class="feedback-msg" id="g3-feedback"></div>
+    <div class="row-tools">
+      <span class="streak-badge" id="streakBadge">🔥 Racha</span>
+      <button class="lifeline-btn" id="lifelineBtn">50/50</button>
     </div>
-  </div>
 
-  <!-- ══════════════ RESULTADO ══════════════ -->
-  <div class="screen" id="screen-result">
-    <div class="card">
-      <div class="result-emoji" id="res-emoji">🏆</div>
-      <div class="result-title" id="res-title"></div>
-      <div class="result-pts" id="res-pts"></div>
-      <div class="stats-grid">
-        <div class="stat-box"><div class="stat-val" id="s-correct">0</div><div class="stat-lbl">✅ Correctas</div></div>
-        <div class="stat-box"><div class="stat-val" id="s-wrong">0</div><div class="stat-lbl">❌ Incorrectas</div></div>
-        <div class="stat-box"><div class="stat-val" id="s-acc">0%</div><div class="stat-lbl">🎯 Precisión</div></div>
-        <div class="stat-box"><div class="stat-val" id="s-extra">0</div><div class="stat-lbl" id="s-extra-lbl">💡 Ayudas</div></div>
+    <div class="qcard" id="qcard" style="position:relative;">
+      <p id="qtext">Pregunta</p>
+      <div class="points-popup" id="pointsPopup">+0</div>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback">
+      <div class="fb-top">
+        <span id="feedbackIcon">✓</span>
+        <span id="feedbackText"></span>
       </div>
-      <div class="result-msg" id="res-msg"></div>
-      <div class="divider"></div>
-      <button class="btn-primary" onclick="restartSame()">🔄 Jugar de nuevo</button>
-      <button class="btn-secondary" onclick="showScreen('screen-menu')">🏠 Menú principal</button>
+      <div id="failSticker" class="fail-sticker"></div>
+    </div>
+
+    <div class="next-wrap">
+      <button class="btn-primary" id="nextBtn" disabled>Siguiente</button>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section class="screen" id="end">
+    <div class="medal">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.9 6.26L22 9.27l-5 4.73L18.2 21 12 17.5 5.8 21 7 14l-5-4.73 7.1-1.01L12 2z" fill="#FFFDF8"/></svg>
+    </div>
+    <h2 id="endName">¡BIEN HECHO!</h2>
+    <div class="score-big"><span id="finalScore">0</span></div>
+    <div class="score-sub">puntos</div>
+    <div class="stats-row">
+      <div class="stat"><span id="finalCorrect">0</span>/<span id="finalTotal">20</span><small>correctas</small></div>
+      <div class="stat"><span id="finalStreak">0</span><small>mejor racha</small></div>
+    </div>
+    <div class="rank" id="rankLabel">Oveja fiel</div>
+    <p class="rank-msg" id="rankMsg">Sigue explorando la Palabra cada día.</p>
+
+    <div class="leaderboard" id="leaderboard">
+      <div class="lb-title" id="lbTitle">TOP 3 · RED +13</div>
+      <div class="lb-list" id="lbList"></div>
+      <div class="lb-note" id="lbNote"></div>
+    </div>
+
+    <button class="btn-ghost" id="restartBtn">Jugar de nuevo</button>
+    <button class="btn-ghost subtle" id="endHistoryBtn">📜 Ver historial completo</button>
+    <button class="btn-ghost subtle" id="menuBtn">Volver al menú</button>
+  </section>
+
+  <div class="level-up-overlay" id="levelUpOverlay">
+    <div class="level-up-card">
+      <div class="level-up-emoji" id="levelUpEmoji">🔥</div>
+      <div class="level-up-eyebrow">¡SUBISTE DE NIVEL!</div>
+      <div class="level-up-title" id="levelUpTitle">Guerrero de Fe</div>
     </div>
   </div>
 
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.12.2/firebase-firestore-compat.min.js"></script>
 <script>
-// ══════════════════════════════════════════════
-// DATOS — todas las escalas mayores
-// ══════════════════════════════════════════════
-const MAJOR_SCALES = {
-  C:  {notes:['C','D','E','F','G','A','B'],       name:'C Major'},
-  G:  {notes:['G','A','B','C','D','E','F#'],      name:'G Major'},
-  D:  {notes:['D','E','F#','G','A','B','C#'],     name:'D Major'},
-  A:  {notes:['A','B','C#','D','E','F#','G#'],    name:'A Major'},
-  E:  {notes:['E','F#','G#','A','B','C#','D#'],   name:'E Major'},
-  B:  {notes:['B','C#','D#','E','F#','G#','A#'],  name:'B Major'},
-  F:  {notes:['F','G','A','Bb','C','D','E'],      name:'F Major'},
-  Bb: {notes:['Bb','C','D','Eb','F','G','A'],     name:'Bb Major'},
-  Eb: {notes:['Eb','F','G','Ab','Bb','C','D'],    name:'Eb Major'},
-  Ab: {notes:['Ab','Bb','C','Db','Eb','F','G'],   name:'Ab Major'},
-  Db: {notes:['Db','Eb','F','Gb','Ab','Bb','C'],  name:'Db Major'},
-  Gb: {notes:['Gb','Ab','Bb','Cb','Db','Eb','F'], name:'Gb Major'},
+const firebaseConfig = {
+  apiKey: "AIzaSyD1swPIz1cra63Ih4QQTk9wVOZnQJj_eYc",
+  authDomain: "projectp-8681f.firebaseapp.com",
+  projectId: "projectp-8681f",
+  storageBucket: "projectp-8681f.firebasestorage.app",
+  messagingSenderId: "590728614696",
+  appId: "1:590728614696:web:14397604795d39b9d4361d"
 };
 
-const EASY_KEYS   = ['C','G','D','F','A'];
-const MEDIUM_KEYS = ['C','G','D','A','E','F','Bb','Eb'];
-const HARD_KEYS   = Object.keys(MAJOR_SCALES);
-
-const ROMANS    = ['I','II','III','IV','V','VI','VII'];
-const DEG_NAMES = ['Tónica','Supertónica','Mediante','Subdominante','Dominante','Superdominante','Sensible'];
-
-// Tríadas diatónicas: [raíz, 3ª, 5ª] por índice de grado
-function triad(scale, rootDeg){
-  return [scale[rootDeg], scale[(rootDeg+2)%7], scale[(rootDeg+4)%7]];
-}
-function triadType(deg){
-  // Mayor: I,IV,V  Menor: II,III,VI  Disminuido: VII
-  const types=['Mayor','Menor','Menor','Mayor','Mayor','Menor','Disminuido'];
-  return types[deg];
+let db = null;
+try{
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+}catch(e){
+  console.warn("Firebase no se pudo inicializar:", e);
+  db = null;
 }
 
-// ══════════════════════════════════════════════
-// ESTADO GLOBAL
-// ══════════════════════════════════════════════
-let currentGame=1, currentLevel='easy';
-let qNum=0, score=0, lives=3, correct=0, wrong=0;
-let hintsLeft=3, hintsUsed=0;
-let answered=false, currentQ=null;
-const TOTAL=10;
+/* ============ PREGUNTAS: TRIVIA BÍBLICA ============ */
+const TRIVIA_QUESTIONS = [
+  {q:"¿Cuántos libros tiene la Biblia en total (Antiguo y Nuevo Testamento)?", opts:["39","66","73","100"], correct:1, time:20,
+   exp:"La Biblia protestante tiene 66 libros: 39 del Antiguo Testamento y 27 del Nuevo Testamento."},
+  {q:"¿Quién construyó el arca para salvarse del diluvio?", opts:["Moisés","Abraham","Noé","David"], correct:2, time:20,
+   exp:"Noé construyó el arca por instrucción de Dios para salvar a su familia y a los animales."},
+  {q:"¿En qué ciudad nació Jesús?", opts:["Nazaret","Jerusalén","Belén","Galilea"], correct:2, time:20,
+   exp:"Jesús nació en Belén, cumpliendo la profecía del Antiguo Testamento."},
+  {q:"¿Cuántos discípulos eligió Jesús como sus apóstoles?", opts:["7","10","12","14"], correct:2, time:20,
+   exp:"Jesús eligió a 12 apóstoles para que lo acompañaran y continuaran su misión."},
+  {q:"¿Quién venció al gigante Goliat con una honda?", opts:["Sansón","David","Salomón","Josué"], correct:1, time:20,
+   exp:"El joven David venció al gigante filisteo Goliat usando solo una honda y una piedra."},
+  {q:"¿Cuál fue el primer milagro de Jesús, según el evangelio de Juan?", opts:["Caminar sobre el agua","Convertir el agua en vino","Resucitar a Lázaro","Multiplicar panes y peces"], correct:1, time:20,
+   exp:"En las bodas de Caná, Jesús convirtió el agua en vino: su primer milagro registrado en Juan."},
+  {q:"¿Cómo se llamaba el hermano de Moisés que lo ayudó a hablar con el Faraón?", opts:["Aarón","Josué","Caleb","Coré"], correct:0, time:20,
+   exp:"Aarón era el hermano mayor de Moisés y actuó como su portavoz ante el Faraón."},
+  {q:"¿Cuál es el libro más corto del Nuevo Testamento?", opts:["Judas","2 Juan","3 Juan","Filemón"], correct:2, time:20,
+   exp:"3 Juan es el libro más corto del Nuevo Testamento, con apenas 219 palabras en griego."},
+  {q:"En el libro de Daniel, ¿quién sobrevivió al ser lanzado al foso de los leones?", opts:["Sadrac","Daniel","Mesac","Abednego"], correct:1, time:20,
+   exp:"Daniel fue lanzado al foso de los leones por orar a Dios, y sobrevivió sin ningún daño."},
+  {q:"¿Cómo se llama el último libro de la Biblia?", opts:["Génesis","Hechos","Apocalipsis","Judas"], correct:2, time:20,
+   exp:"Apocalipsis, escrito por el apóstol Juan, es el último libro de la Biblia."},
+  {q:"¿Quién fue vendido por sus propios hermanos y llevado a Egipto?", opts:["Benjamín","José","Rubén","Judá"], correct:1, time:20,
+   exp:"José fue vendido por sus hermanos por celos, y Dios lo usó para salvar a toda su familia en Egipto."},
+  {q:"¿Cuántos días y noches llovió durante el diluvio?", opts:["7 días","40 días","100 días","150 días"], correct:1, time:20,
+   exp:"Llovió durante 40 días y 40 noches mientras el arca de Noé flotaba sobre las aguas."},
+  {q:"¿En qué monte recibió Moisés los Diez Mandamientos?", opts:["Sinaí","Carmelo","Ararat","Nebo"], correct:0, time:20,
+   exp:"Dios entregó los Diez Mandamientos a Moisés en el monte Sinaí."},
+  {q:"¿Quién traicionó a Jesús por 30 monedas de plata?", opts:["Pedro","Judas Iscariote","Tomás","Andrés"], correct:1, time:20,
+   exp:"Judas Iscariote entregó a Jesús a las autoridades religiosas a cambio de 30 monedas de plata."},
+  {q:"Según Jesús, ¿cuál es el mandamiento más grande?", opts:["Amar a Dios sobre todas las cosas","No robar","Guardar el sábado","Honrar a padre y madre"], correct:0, time:20,
+   exp:"Jesús enseñó que el mandamiento más importante es amar a Dios con todo el corazón, alma y mente."},
+  {q:"¿Cuántos panes y peces usó Jesús para alimentar a 5000 personas?", opts:["3 panes y 5 peces","5 panes y 2 peces","7 panes y 3 peces","2 panes y 5 peces"], correct:1, time:20,
+   exp:"Con solo 5 panes y 2 peces, Jesús alimentó a una multitud de más de 5000 personas."},
+  {q:"¿Cómo se llamaba la esposa de Moisés?", opts:["Séfora","Rebeca","Rut","Dalila"], correct:0, time:20,
+   exp:"Séfora, hija del sacerdote Jetro, fue la esposa de Moisés."},
+  {q:"¿En qué monte desafió Elías a los profetas de Baal?", opts:["Sinaí","Carmelo","Tabor","Nebo"], correct:1, time:20,
+   exp:"En el monte Carmelo, Elías retó a los profetas de Baal y Dios respondió con fuego del cielo."},
+  {q:"¿Cuál de los doce apóstoles era conocido como \"el gemelo\" (Dídimo)?", opts:["Tomás","Felipe","Bartolomé","Santiago"], correct:0, time:20,
+   exp:"Tomás era llamado Dídimo, que significa \"el gemelo\", y es recordado por dudar de la resurrección."},
+  {q:"¿En qué camino tuvo Pablo el encuentro con Jesús que lo convirtió?", opts:["Camino a Jericó","Camino a Damasco","Camino a Emaús","Camino a Betania"], correct:1, time:20,
+   exp:"Pablo (entonces Saulo) se encontró con Jesús en el camino a Damasco y quedó cegado por la luz."},
+  {q:"¿De qué fruta comieron Adán y Eva en el Edén, según el texto bíblico?", opts:["Manzana","Uva","La Biblia no especifica la fruta","Naranja"], correct:2, time:20, trick:true,
+   exp:"El texto solo dice \"el fruto del árbol\". La manzana es una tradición popular (de pinturas y arte medieval), pero la Biblia nunca la menciona."},
+  {q:"¿Cuántos días ayunó Jesús en el desierto antes de ser tentado por el diablo?", opts:["7 días","40 días","12 días","100 días"], correct:1, time:20,
+   exp:"Jesús ayunó 40 días y 40 noches en el desierto antes de enfrentar la tentación."},
+  {q:"¿Qué comía Juan el Bautista en el desierto, según los evangelios?", opts:["Pan y pescado","Langostas y miel silvestre","Solo frutas","Maná del cielo"], correct:1, time:20,
+   exp:"Los evangelios describen que Juan el Bautista se alimentaba de langostas y miel silvestre."},
+  {q:"¿Qué apóstol caminó sobre el agua junto a Jesús antes de comenzar a hundirse por dudar?", opts:["Juan","Pedro","Andrés","Santiago"], correct:1, time:20,
+   exp:"Pedro caminó sobre el agua hacia Jesús, pero al ver el viento tuvo miedo y comenzó a hundirse."},
+  {q:"Según Génesis 3, ¿a quién engañó primero la serpiente: a Adán o a Eva?", opts:["A Adán","A Eva","A los dos al mismo tiempo","A ninguno, engañó a Caín"], correct:1, time:20, trick:true,
+   exp:"La serpiente conversó y engañó primero a Eva; Adán comió después, estando junto a ella."},
+  {q:"¿Cuántas personas en total se salvaron dentro del arca de Noé?", opts:["4 personas","8 personas","10 personas","Toda una tribu"], correct:1, time:20, trick:true,
+   exp:"Fueron 8 personas: Noé, su esposa, sus tres hijos y las esposas de sus hijos."},
+  {q:"Según Génesis 1, ¿qué se creó primero: la luz o el sol?", opts:["El sol","La luz (el sol aparece hasta el cuarto día)","Se crearon el mismo día","La Biblia no menciona al sol"], correct:1, time:20, trick:true,
+   exp:"En Génesis 1 la luz se crea el primer día, pero el sol, la luna y las estrellas no aparecen hasta el cuarto día."},
+  {q:"¿Cuántos reyes magos visitaron a Jesús, según el relato bíblico?", opts:["3","2","La Biblia no da un número exacto, solo menciona 3 regalos","12"], correct:2, time:20, trick:true,
+   exp:"Mateo solo habla de \"magos\" que trajeron oro, incienso y mirra. El número \"3\" viene de los 3 regalos, no de un conteo bíblico de personas."},
+  {q:"Según el libro de Jonás, ¿qué tipo de animal se lo tragó?", opts:["Una ballena","Un gran pez","Un tiburón","Un calamar gigante"], correct:1, time:20, trick:true,
+   exp:"El texto original dice \"un gran pez\", no una ballena. Esa idea es tradición popular, no el texto bíblico."},
+  {q:"Según Génesis 7, ¿cuántas parejas de animales puros (limpios) entraron al arca por cada especie?", opts:["1 pareja","7 parejas","2 parejas","100 parejas"], correct:1, time:20, trick:true,
+   exp:"Aunque se popularizó \"de dos en dos\", Génesis 7:2 dice que de los animales puros entraron 7 parejas, y de los impuros solo 1 pareja."},
+  {q:"¿A quién Dios le concedió sabiduría cuando la pidió en un sueño?", opts:["David","Salomón","Josué","Ezequías"], correct:1, time:20,
+   exp:"Salomón pidió sabiduría para gobernar y Dios se la concedió, junto con riquezas y honra."},
+  {q:"¿Cuántos años reinó el rey David sobre Israel?", opts:["25 años","40 años","60 años","10 años"], correct:1, time:20,
+   exp:"David reinó 40 años sobre Israel, según el libro de los Reyes."},
+  {q:"¿Cómo se llamaba el monte donde Abraham estuvo a punto de sacrificar a su hijo Isaac?", opts:["Moriah","Sinaí","Nebo","Carmelo"], correct:0, time:20,
+   exp:"Dios pidió a Abraham llevar a Isaac al monte Moriah, donde luego proveyó un carnero en su lugar."},
+  {q:"¿Qué profeta se negó a predicar en Nínive y terminó dentro de un pez?", opts:["Elías","Jonás","Amós","Oseas"], correct:1, time:20,
+   exp:"Jonás huyó de su misión en Nínive y terminó siendo tragado por un gran pez."},
+  {q:"¿Cómo se llamaba la reina que visitó a Salomón para probar su sabiduría?", opts:["Reina de Saba","Reina Ester","Reina Jezabel","Reina Atalía"], correct:0, time:20,
+   exp:"La Reina de Sabá viajó para poner a prueba la sabiduría de Salomón con preguntas difíciles."},
+  {q:"¿Quién escribió la mayoría de las cartas (epístolas) del Nuevo Testamento?", opts:["Pedro","Pablo","Juan","Santiago"], correct:1, time:20,
+   exp:"El apóstol Pablo escribió la mayor parte de las epístolas del Nuevo Testamento."},
+  {q:"¿En qué ciudad ocurrió el primer derramamiento del Espíritu Santo en Pentecostés?", opts:["Jerusalén","Belén","Antioquía","Roma"], correct:0, time:20,
+   exp:"El Espíritu Santo descendió sobre los discípulos en Jerusalén durante la fiesta de Pentecostés."},
+  {q:"¿Cuál era el nombre original de Abraham antes de que Dios se lo cambiara?", opts:["Abram","Isaac","Ismael","Lot"], correct:0, time:20,
+   exp:"Dios cambió el nombre de Abram a Abraham, que significa \"padre de multitudes\"."},
+  {q:"¿Quién traicionó el secreto de la fuerza de Sansón?", opts:["Dalila","Rut","Ester","Rebeca"], correct:0, time:20,
+   exp:"Dalila descubrió que la fuerza de Sansón estaba en su cabello y se lo reveló a los filisteos."},
+  {q:"¿Cuál es el segundo libro de la Biblia?", opts:["Levítico","Éxodo","Números","Génesis"], correct:1, time:20,
+   exp:"Después de Génesis, el segundo libro de la Biblia es Éxodo."},
+  {q:"¿Cuántos días estuvo Jesús \"en el sepulcro\" antes de resucitar?", opts:["Exactamente 72 horas","Partes de tres días: viernes, sábado y domingo","7 días completos","Un mes"], correct:1, time:20, trick:true,
+   exp:"La expresión \"tres días\" seguía la costumbre judía de contar partes de días: murió un viernes, pasó el sábado en la tumba y resucitó el domingo. No fueron 72 horas completas."},
+  {q:"¿Cuántos hijos tuvo Jacob en total?", opts:["10","12","7","14"], correct:1, time:20,
+   exp:"Jacob tuvo 12 hijos, que se convirtieron en las 12 tribus de Israel."},
+  {q:"¿Cuáles evangelios narran el nacimiento de Jesús?", opts:["Mateo y Lucas","Marcos y Juan","Los cuatro evangelios por igual","Solo Mateo"], correct:0, time:20, trick:true,
+   exp:"Solo Mateo y Lucas narran el nacimiento de Jesús; Marcos comienza con Juan el Bautista y Juan con un prólogo teológico, sin relato de Navidad."},
+  {q:"¿Cuál de estos regalos NO llevaron los magos a Jesús?", opts:["Oro","Incienso","Mirra","Plata"], correct:3, time:20, trick:true,
+   exp:"Los tres regalos que llevaron los magos fueron oro, incienso y mirra. La plata no aparece en el relato bíblico."},
+  {q:"¿Cuál de estos apóstoles NO estuvo presente en la Transfiguración de Jesús?", opts:["Pedro","Santiago","Juan","Andrés"], correct:3, time:20, trick:true,
+   exp:"En la Transfiguración solo estuvieron Pedro, Santiago y Juan; Andrés no formó parte de ese grupo."},
+  {q:"¿Cuántos capítulos tiene el libro de Salmos?", opts:["100","120","150","180"], correct:2, time:20,
+   exp:"El libro de Salmos tiene 150 capítulos (salmos)."},
+  {q:"¿Cuántas veces bajó Moisés del monte Sinaí con las tablas de la ley?", opts:["Una vez","Dos veces","Tres veces","Nunca bajó, se las enviaron"], correct:1, time:20, trick:true,
+   exp:"Moisés bajó primero con las tablas originales, las rompió al ver el becerro de oro, y volvió a subir para recibir un segundo juego."},
+  {q:"¿Cuál era el oficio de Mateo antes de seguir a Jesús?", opts:["Pescador","Cobrador de impuestos","Carpintero","Médico"], correct:1, time:20,
+   exp:"Mateo era un cobrador de impuestos (publicano) antes de que Jesús lo llamara como discípulo."},
+  {q:"¿Cuál de estos apóstoles NO fue pescador antes de seguir a Jesús?", opts:["Pedro","Andrés","Mateo","Juan"], correct:2, time:20, trick:true,
+   exp:"A diferencia de Pedro, Andrés, Santiago y Juan (pescadores), Mateo trabajaba cobrando impuestos."},
+  {q:"¿Cuál es considerado el versículo más corto de la Biblia?", opts:["\"Jesús lloró\" (Juan 11:35)","\"Amaos los unos a los otros\"","\"Dios es amor\"","\"En el principio era el Verbo\""], correct:0, time:20,
+   exp:"\"Jesús lloró\" (Juan 11:35) es ampliamente conocido como el versículo más corto de la Biblia."}
+];
 
-// ══════════════════════════════════════════════
-// HELPERS
-// ══════════════════════════════════════════════
-const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
-function poolForLevel(){return currentLevel==='easy'?EASY_KEYS:currentLevel==='medium'?MEDIUM_KEYS:HARD_KEYS;}
-function randFrom(arr){return arr[Math.floor(Math.random()*arr.length)];}
-function badgeHTML(lv){
-  const m={easy:'badge-easy 🌱 Fácil',medium:'badge-medium 🎸 Medio',hard:'badge-hard 🔥 Difícil'};
-  const [cls,...rest]=m[lv].split(' ');
-  return `<span class="badge ${cls}">${rest.join(' ')}</span>`;
-}
+/* ============ PREGUNTAS: ADIVINA EL PERSONAJE (EMOJIS) ============ */
+const EMOJI_QUESTIONS = [
+  {q:"🍏🐍🌳🙈", opts:["Adán y Eva","Caín y Abel","Sansón y Dalila","Noé y su esposa"], correct:0, time:20, char:"adan_eva",
+   exp:"El fruto prohibido, la serpiente y el árbol del conocimiento representan la caída de Adán y Eva en el Edén."},
+  {q:"🚢🐘🦒🌧️🌈", opts:["Noé","Abraham","Lot","Moisés"], correct:0, time:20, char:"noe",
+   exp:"El arca, los animales, la lluvia y el arcoíris cuentan la historia de Noé y el diluvio."},
+  {q:"👶🧺🌾🐊", opts:["Moisés","José","Samuel","Isaac"], correct:0, time:20, char:"moises",
+   exp:"El bebé en una canasta entre los juncos del río es Moisés, salvado de las aguas del Nilo."},
+  {q:"🔥🌵👞❌", opts:["Moisés","Elías","Josué","Gedeón"], correct:0, time:20, char:"moises",
+   exp:"La zarza ardiente y la orden de quitarse las sandalias son el llamado de Dios a Moisés."},
+  {q:"🌊➗🚶‍♂️🚶‍♀️", opts:["Moisés","Josué","Elías","Noé"], correct:0, time:20, char:"moises",
+   exp:"Moisés dividió el Mar Rojo para que el pueblo de Israel cruzara en seco."},
+  {q:"🧥🌈👦😢", opts:["José","Benjamín","Jacob","Judá"], correct:0, time:20, char:"jose",
+   exp:"La túnica de colores y el llanto representan la historia de José, vendido por sus propios hermanos."},
+  {q:"🐄🐄🌾🌾😴👑", opts:["José","Daniel","Salomón","Samuel"], correct:0, time:20, char:"jose",
+   exp:"José interpretó el sueño de las vacas gordas y flacas del Faraón, anunciando años de abundancia y de hambre."},
+  {q:"🦁🕳️🙏😇", opts:["Daniel","David","Sansón","Elías"], correct:0, time:20, char:"daniel",
+   exp:"Daniel fue lanzado al foso de los leones por orar a Dios y salió completamente ileso."},
+  {q:"🔥🧍🧍🧍👑", opts:["Sadrac, Mesac y Abednego","Los tres reyes magos","Job y sus amigos","Los discípulos"], correct:0, time:20, char:"tres_jovenes",
+   exp:"Estos tres jóvenes fueron lanzados al horno de fuego por no adorar la estatua de oro, y Dios los protegió."},
+  {q:"💪💇‍♂️🦁🏛️", opts:["Sansón","Goliat","Hércules","Booz"], correct:0, time:20, char:"sanson",
+   exp:"La fuerza sobrehumana, el cabello largo, el león vencido y el templo derribado son la historia de Sansón."},
+  {q:"💇‍♀️✂️😴💪❌", opts:["Dalila","Rut","Ester","Rebeca"], correct:0, time:20, char:"dalila",
+   exp:"Dalila descubrió el secreto de la fuerza de Sansón y mandó a cortarle el cabello mientras dormía."},
+  {q:"👦🎯🪨👑🦣", opts:["David y Goliat","Sansón y el filisteo","Josué y el gigante","Saúl y el enemigo"], correct:0, time:20, char:"david",
+   exp:"El joven pastor con su honda venció al gigante filisteo Goliat."},
+  {q:"🎵🐑👑🏹", opts:["David","Salomón","Asaf","Saúl"], correct:0, time:20, char:"david",
+   exp:"David fue pastor, tocaba el arpa para calmar al rey Saúl, y después llegó a ser rey de Israel."},
+  {q:"👑⚖️👶✂️👩👩", opts:["Salomón","David","Josías","Ezequías"], correct:0, time:20, char:"salomon",
+   exp:"El rey Salomón resolvió el conflicto entre dos madres que reclamaban al mismo bebé con un juicio sabio."},
+  {q:"👸🍷🤴💇‍♀️", opts:["Ester","Rut","Débora","Jezabel"], correct:0, time:20, char:"ester",
+   exp:"Ester se convirtió en reina de Persia y salvó a su pueblo con valentía y sabiduría."},
+  {q:"🌾👩‍🌾💍👨‍🌾", opts:["Rut y Booz","Ester y Asuero","Sara y Abraham","Ana y Elcana"], correct:0, time:20, char:"rut",
+   exp:"Rut recogía espigas en los campos de Booz, quien luego se casó con ella."},
+  {q:"🐟🌊😤🏃‍♂️", opts:["Jonás","Pedro","Pablo","Elías"], correct:0, time:20, char:"jonas",
+   exp:"Jonás huyó de Dios en un barco, fue lanzado al mar y tragado por un gran pez."},
+  {q:"🐂🔥⚡👨‍🦰", opts:["Elías","Eliseo","Samuel","Isaías"], correct:0, time:20, char:"elias",
+   exp:"En el monte Carmelo, Elías desafió a los profetas de Baal y Dios respondió enviando fuego del cielo."},
+  {q:"🍯🦗🧥🐫", opts:["Juan el Bautista","Elías","Pedro","Andrés"], correct:0, time:20, char:"juan_bautista",
+   exp:"Juan el Bautista vestía piel de camello y comía langostas y miel silvestre en el desierto."},
+  {q:"⭐🐫🐫🐫🎁👶", opts:["Los Reyes Magos","Los pastores","Los discípulos","Los ángeles"], correct:0, time:20, char:"reyes_magos",
+   exp:"Guiados por una estrella, los sabios de oriente llegaron con regalos para el niño Jesús."},
+  {q:"👼🐑🌙⭐🙇‍♂️", opts:["Los pastores","Los magos","Los sacerdotes","Los fariseos"], correct:0, time:20, char:"pastores",
+   exp:"Un ángel anunció a los pastores el nacimiento de Jesús mientras cuidaban sus rebaños de noche."},
+  {q:"💧🕊️👨🙏", opts:["El bautismo de Jesús","La resurrección de Lázaro","La transfiguración","La última cena"], correct:0, time:20, char:"jesus",
+   exp:"Cuando Jesús fue bautizado por Juan, el Espíritu Santo descendió sobre él como una paloma."},
+  {q:"🍞🍞🐟🐟👥", opts:["Multiplicación de panes y peces","La última cena","Las bodas de Caná","El maná en el desierto"], correct:0, time:20, char:"jesus",
+   exp:"Jesús multiplicó 5 panes y 2 peces para alimentar a miles de personas."},
+  {q:"🏺💧➡️🍷", opts:["Las bodas de Caná","La última cena","El lavado de pies","La multiplicación de panes"], correct:0, time:20, char:"jesus",
+   exp:"En las bodas de Caná, Jesús convirtió el agua en vino: su primer milagro."},
+  {q:"🚶‍♂️🌊👞😱", opts:["Pedro caminando sobre el agua","Jesús calmando la tormenta","Jonás en el mar","Moisés cruzando el mar"], correct:0, time:20, char:"pedro",
+   exp:"Pedro caminó sobre el agua hacia Jesús, pero comenzó a hundirse cuando dudó."},
+  {q:"🌳🧗‍♂️👀👔", opts:["Zaqueo","Nicodemo","Mateo","Lázaro"], correct:0, time:20, char:"zaqueo",
+   exp:"Zaqueo, un hombre bajo de estatura, se subió a un árbol para poder ver pasar a Jesús."},
+  {q:"🪦⛰️😴💤➡️😲", opts:["La resurrección de Jesús","La resurrección de Lázaro","La transfiguración","El rapto"], correct:0, time:20, char:"jesus",
+   exp:"Al tercer día, la tumba de Jesús estaba vacía: había resucitado."},
+  {q:"🪦📅😭➡️🚶‍♂️", opts:["Lázaro","Jesús","Jairo","Eutico"], correct:0, time:20, char:"lazaro",
+   exp:"Jesús resucitó a Lázaro después de cuatro días de estar muerto dentro de la tumba."},
+  {q:"⚡🐎☁️🔥⬆️", opts:["Elías","Enoc","Moisés","Eliseo"], correct:0, time:20, char:"elias",
+   exp:"Elías fue llevado al cielo en un torbellino, en un carro y caballos de fuego."},
+  {q:"🚶‍♂️🐷🍽️😢🏠", opts:["El hijo pródigo","José en Egipto","Job","El buen samaritano"], correct:0, time:20, char:"hijo_prodigo",
+   exp:"La parábola del hijo pródigo: se fue de casa, terminó cuidando cerdos por hambre, y regresó arrepentido."}
+];
 
-// ══════════════════════════════════════════════
-// NAVEGACIÓN
-// ══════════════════════════════════════════════
-const GAME_TITLES=['','Adivina la Escala','Grado → Nota','Armar Tríada'];
-const GAME_DESCS={
-  easy:  ['','C, G, D, F, A','C, G, D, F, A','C, G, D, F, A'],
-  medium:['','Todas las mayores comunes','Todas las mayores comunes','Todas las mayores comunes'],
-  hard:  ['','Todas las 12 escalas','Todas las 12 escalas','Todas las 12 escalas'],
+/* ============ CONFIGURACIÓN DE JUEGOS ============ */
+const LEVELS_TRIVIA = [
+  {title:"Discípulo Novato", emoji:"🌱"},
+  {title:"Estudiante de la Palabra", emoji:"📖"},
+  {title:"Guerrero de Fe", emoji:"🔥"},
+  {title:"Sabio del Templo", emoji:"⚡"},
+  {title:"Leyenda Bíblica", emoji:"👑"}
+];
+const LEVELS_EMOJI = [
+  {title:"Explorador Novato", emoji:"🌱"},
+  {title:"Detective Bíblico", emoji:"🔍"},
+  {title:"Maestro de Emojis", emoji:"🎭"},
+  {title:"Experto en Personajes", emoji:"⚡"},
+  {title:"Leyenda del Emoji Bíblico", emoji:"👑"}
+];
+
+const START_JOKES_TRIVIA = [
+  "🐑 Aviso: las ovejas perdidas tienen prioridad en las preguntas fáciles.",
+  "📖 Estudia rápido, la Escuela Dominical no perdona.",
+  "🔥 Cuidado con las preguntas trampa, muerden como los leones de Daniel.",
+  "😂 Si fallas mucho, no te preocupes, hasta Jonás tardó en aprender.",
+  "🙏 Ora antes de empezar... o al menos repasa Génesis.",
+  "🎯 50 preguntas te esperan. Que la fe (y la memoria) te acompañen.",
+  "🐟 Si te tragas una pregunta trampa, no eres el primero (Jonás igual).",
+  "😅 Nivel Xtreme: ni la manzana del Edén se salva de un mito.",
+  "👑 Spoiler: Salomón hubiera sacado 500 puntos en la primera pregunta.",
+  "🧠 Tu cerebro vs. 50 preguntas bíblicas. Que gane el mejor (o el más rápido)."
+];
+const START_JOKES_EMOJI = [
+  "🎭 30 personajes bíblicos escondidos entre emojis. ¿Los reconoces a todos?",
+  "🐫🌟🎁 Pista: no todos son tan fáciles como los Reyes Magos.",
+  "⏱️ Tranquilo, tienes 20 segundos por pregunta.",
+  "🦁🕳️ Si ves un león y un foso, ya sabes por dónde va.",
+  "😂 Si confundes a José con Noé, respira, todos empezamos igual.",
+  "🧠 Menos texto, más emojis: tu memoria visual entra en juego.",
+  "🐟 Cuidado, un pez grande no siempre es una ballena...",
+  "🎯 30 rondas, un solo comodín 50/50. Úsalo con sabiduría."
+];
+
+const GAMES = {
+  trivia: {
+    key:"trivia",
+    title:"Trivia\nBíblica",
+    eyebrow:"MES DE LA BIBLIA · MODO XTREME 🔥",
+    subtitle:"50 preguntas, de fácil a difícil. Entre más rápido respondas, más puntos ganas.",
+    pills:["50 preguntas","⚡ Puntos x velocidad","🔥 Racha","🃏 1 comodín 50/50"],
+    baseQuestions: TRIVIA_QUESTIONS,
+    questions: TRIVIA_QUESTIONS,
+    levels: LEVELS_TRIVIA,
+    perLevel: 10,
+    collection: "leaderboard",
+    startJokes: START_JOKES_TRIVIA,
+    emojiMode: false,
+    shuffleNoRepeat: false
+  },
+  emoji: {
+    key:"emoji",
+    title:"Adivina el\nPersonaje",
+    eyebrow:"MODO EMOJI · RED +13 🎭",
+    subtitle:"30 personajes e historias bíblicas escondidos en emojis. ¿Cuántos reconoces?",
+    pills:["30 personajes","⏱️ 20s por pregunta","🔥 Racha","🃏 1 comodín 50/50"],
+    baseQuestions: EMOJI_QUESTIONS,
+    questions: EMOJI_QUESTIONS,
+    levels: LEVELS_EMOJI,
+    perLevel: 6,
+    collection: "leaderboardEmoji",
+    startJokes: START_JOKES_EMOJI,
+    emojiMode: true,
+    shuffleNoRepeat: true
+  }
 };
 
-function selectGame(g){
-  currentGame=g;
-  document.getElementById('sel-game-title').textContent=GAME_TITLES[g];
-  showScreen('screen-level');
-}
+let activeGame = "trivia";
+let current = 0, correctCount = 0, points = 0, streak = 0, bestStreak = 0, wrongStreak = 0;
+let timer = null, timeLeft = 0, playerName = "";
+let lifelineUsed = false, answered = false;
+let correctPerLevel = [0,0,0,0,0];
+window.__lbFallback = { trivia:[], emoji:[] };
+window.__histFallback = { trivia:[], emoji:[] };
 
-function startGame(lv){
-  currentLevel=lv; qNum=0; score=0; lives=3; correct=0; wrong=0; hintsLeft=3; hintsUsed=0;
-  if(currentGame===1) g1Next();
-  else if(currentGame===2) g2Next();
-  else g3Next();
-}
+function G(){ return GAMES[activeGame]; }
 
-function restartSame(){startGame(currentLevel);}
-
-// ══════════════════════════════════════════════
-// RESULTADO COMÚN
-// ══════════════════════════════════════════════
-function showResult(extraVal, extraLbl){
-  const total=correct+wrong||1, acc=Math.round(correct/total*100);
-  let emoji,title,msg;
-  if(acc>=90){emoji='🏆';title='¡Maestro Musical!';msg='Dominas las tonalidades. ¡Impresionante!';}
-  else if(acc>=70){emoji='🎸';title='¡Muy bien!';msg='Buen trabajo. Sigue practicando.';}
-  else if(acc>=50){emoji='🎵';title='¡Vas bien!';msg='Vas por buen camino. ¡Un poco más!';}
-  else{emoji='📚';title='¡Sigue estudiando!';msg='Las tonalidades toman tiempo. ¡No te rindas!';}
-  document.getElementById('res-emoji').textContent=emoji;
-  document.getElementById('res-title').textContent=title;
-  document.getElementById('res-pts').textContent=score+' pts';
-  document.getElementById('s-correct').textContent=correct;
-  document.getElementById('s-wrong').textContent=wrong;
-  document.getElementById('s-acc').textContent=acc+'%';
-  document.getElementById('s-extra').textContent=extraVal;
-  document.getElementById('s-extra-lbl').textContent=extraLbl;
-  document.getElementById('res-msg').textContent=msg;
-  showScreen('screen-result');
-}
-
-// ══════════════════════════════════════════════
-// JUEGO 1 — ADIVINA LA ESCALA
-// ══════════════════════════════════════════════
-function g1Next(){
-  if(qNum>=TOTAL||lives<=0){showResult(hintsUsed,'💡 Ayudas usadas');return;}
-  answered=false; hintsLeft=Math.min(hintsLeft,3); qNum++;
-  const pool=poolForLevel();
-  const key=randFrom(pool);
-  const sc=MAJOR_SCALES[key];
-  const indices=shuffle([0,1,2,3,4,5,6]).slice(0,5);
-  const picked=indices.map(i=>({note:sc.notes[i],deg:i,revealed:false}));
-  const correctAns=sc.name;
-  const wrongs=shuffle(pool.filter(k=>k!==key)).slice(0,3).map(k=>MAJOR_SCALES[k].name);
-  const options=shuffle([correctAns,...wrongs]);
-  currentQ={key,sc,picked,correctAns,options};
-
-  document.getElementById('g1-qnum').textContent=qNum;
-  document.getElementById('g1-score').textContent=score;
-  document.getElementById('g1-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  document.getElementById('g1-prog').style.width=((qNum-1)/TOTAL*100)+'%';
-  document.getElementById('g1-feedback').textContent='';
-  document.getElementById('g1-feedback').className='feedback-msg';
-  document.getElementById('g1-badge').innerHTML=badgeHTML(currentLevel);
-  g1UpdateHints();
-  document.getElementById('g1-hint-btn').disabled=false;
-
-  const sd=document.getElementById('g1-notes');
-  sd.innerHTML='';
-  picked.forEach((item,i)=>{
-    const c=document.createElement('div');
-    c.className='note-card'; c.id='g1-nc-'+i;
-    c.innerHTML=`<span class="note-name">${item.note}</span><div class="revealed-degree" id="g1-deg-${i}"></div>`;
-    sd.appendChild(c);
+/* Baraja el array garantizando que dos preguntas seguidas nunca sean del mismo
+   personaje (campo .char), usando un reparto greedy por frecuencia (como
+   "reorganize string"): en cada paso elige, entre los personajes con más
+   preguntas restantes, uno al azar que no sea igual al anterior colocado. */
+function shuffleAvoidingRepeats(arr){
+  const groups = {};
+  arr.forEach(item => {
+    const key = item.char || Symbol();
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(item);
   });
-
-  const grid=document.getElementById('g1-options');
-  grid.innerHTML='';
-  options.forEach(opt=>{
-    const btn=document.createElement('button');
-    btn.className='option-btn'; btn.textContent=opt;
-    btn.onclick=()=>g1Check(opt,btn);
-    grid.appendChild(btn);
-  });
-
-  showScreen('screen-g1');
-}
-
-function g1UseHint(){
-  if(hintsLeft<=0||answered) return;
-  const unrevealed=currentQ.picked.map((p,i)=>({...p,i})).filter(p=>!p.revealed);
-  if(!unrevealed.length) return;
-  const pick=unrevealed[Math.floor(Math.random()*unrevealed.length)];
-  currentQ.picked[pick.i].revealed=true;
-  document.getElementById('g1-deg-'+pick.i).textContent=ROMANS[pick.deg]+' · '+DEG_NAMES[pick.deg];
-  document.getElementById('g1-nc-'+pick.i).classList.add('degree-shown');
-  hintsLeft--; hintsUsed++;
-  g1UpdateHints();
-  if(hintsLeft===0) document.getElementById('g1-hint-btn').disabled=true;
-}
-
-function g1UpdateHints(){
-  document.getElementById('g1-hints-left').textContent=hintsLeft+' ayuda'+(hintsLeft!==1?'s':'');
-  for(let i=0;i<3;i++) document.getElementById('g1-dot'+i).className='hint-dot'+(i>=hintsLeft?' used':'');
-}
-
-function g1Check(sel,btn){
-  if(answered) return; answered=true;
-  document.getElementById('g1-hint-btn').disabled=true;
-  const ok=sel===currentQ.correctAns;
-  document.querySelectorAll('#g1-options .option-btn').forEach(b=>{b.disabled=true;if(b.textContent===currentQ.correctAns)b.classList.add('correct');});
-  currentQ.picked.forEach((_,i)=>{
-    if(!currentQ.picked[i].revealed){
-      document.getElementById('g1-deg-'+i).textContent=ROMANS[currentQ.picked[i].deg]+' · '+DEG_NAMES[currentQ.picked[i].deg];
-      document.getElementById('g1-nc-'+i).classList.add('degree-shown');
+  Object.values(groups).forEach(list => {
+    for(let i = list.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
     }
   });
-  const fb=document.getElementById('g1-feedback');
-  if(ok){btn.classList.add('correct');const pts=currentLevel==='easy'?10:currentLevel==='medium'?20:30;score+=pts;correct++;fb.textContent='✅ ¡Correcto! +'+pts+' pts';fb.className='feedback-msg correct';}
-  else{btn.classList.add('wrong');lives--;wrong++;fb.textContent='❌ Era: '+currentQ.correctAns;fb.className='feedback-msg wrong';}
-  document.getElementById('g1-score').textContent=score;
-  document.getElementById('g1-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  setTimeout(()=>{if(lives<=0){showResult(hintsUsed,'💡 Ayudas usadas');}else{g1Next();}},2000);
-}
 
-// ══════════════════════════════════════════════
-// JUEGO 2 — GRADO → NOTA
-// ══════════════════════════════════════════════
-function g2Next(){
-  if(qNum>=TOTAL||lives<=0){showResult(score,'⭐ Puntos');return;}
-  answered=false; qNum++;
-  const pool=poolForLevel();
-  const key=randFrom(pool);
-  const sc=MAJOR_SCALES[key];
-  const deg=Math.floor(Math.random()*7);
-  const correctNote=sc.notes[deg];
+  const result = [];
+  let lastChar = null;
+  const keys = Object.keys(groups);
 
-  // Distractores: notas de otras escalas o del mismo pool que no sean la correcta
-  const allNotes=[...new Set(pool.flatMap(k=>MAJOR_SCALES[k].notes))].filter(n=>n!==correctNote);
-  const wrongs=shuffle(allNotes).slice(0,3);
-  const options=shuffle([correctNote,...wrongs]);
-  currentQ={key,sc,deg,correctNote,options};
-
-  document.getElementById('g2-qnum').textContent=qNum;
-  document.getElementById('g2-score').textContent=score;
-  document.getElementById('g2-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  document.getElementById('g2-prog').style.width=((qNum-1)/TOTAL*100)+'%';
-  document.getElementById('g2-feedback').textContent='';
-  document.getElementById('g2-feedback').className='feedback-msg';
-  document.getElementById('g2-badge').innerHTML=badgeHTML(currentLevel);
-  document.getElementById('g2-scale-name').textContent=sc.name;
-  document.getElementById('g2-degree').textContent=ROMANS[deg];
-  document.getElementById('g2-degree-name').textContent=DEG_NAMES[deg];
-
-  const grid=document.getElementById('g2-options');
-  grid.innerHTML='';
-  options.forEach(opt=>{
-    const btn=document.createElement('button');
-    btn.className='option-btn'; btn.textContent=opt;
-    btn.onclick=()=>g2Check(opt,btn);
-    grid.appendChild(btn);
-  });
-
-  showScreen('screen-g2');
-}
-
-function g2Check(sel,btn){
-  if(answered) return; answered=true;
-  const ok=sel===currentQ.correctNote;
-  document.querySelectorAll('#g2-options .option-btn').forEach(b=>{b.disabled=true;if(b.textContent===currentQ.correctNote)b.classList.add('correct');});
-  const fb=document.getElementById('g2-feedback');
-  if(ok){btn.classList.add('correct');const pts=currentLevel==='easy'?10:currentLevel==='medium'?20:30;score+=pts;correct++;fb.textContent='✅ ¡Correcto! +'+pts+' pts';fb.className='feedback-msg correct';}
-  else{btn.classList.add('wrong');lives--;wrong++;fb.textContent='❌ Era: '+currentQ.correctNote;fb.className='feedback-msg wrong';}
-  document.getElementById('g2-score').textContent=score;
-  document.getElementById('g2-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  setTimeout(()=>{if(lives<=0){showResult(correct,'✅ Correctas');}else{g2Next();}},2000);
-}
-
-// ══════════════════════════════════════════════
-// JUEGO 3 — ARMAR TRÍADA
-// ══════════════════════════════════════════════
-let g3Slots=[null,null,null];
-
-function g3Next(){
-  if(qNum>=TOTAL||lives<=0){showResult(correct,'✅ Correctas');return;}
-  answered=false; g3Slots=[null,null,null]; qNum++;
-  const pool=poolForLevel();
-  const key=randFrom(pool);
-  const sc=MAJOR_SCALES[key];
-  // Grado del acorde (raíz de la tríada)
-  const rootDeg=Math.floor(Math.random()*7);
-  const correctTriad=triad(sc.notes,rootDeg);
-  const type=triadType(rootDeg);
-  const chordName=sc.notes[rootDeg]+(type==='Mayor'?'':type==='Menor'?'m':'°');
-
-  // Pool de notas: las 3 correctas + 4 distractores
-  const allScaleNotes=[...new Set(pool.flatMap(k=>MAJOR_SCALES[k].notes))];
-  const distractors=shuffle(allScaleNotes.filter(n=>!correctTriad.includes(n))).slice(0,4);
-  const poolNotes=shuffle([...correctTriad,...distractors]);
-  currentQ={key,sc,rootDeg,correctTriad,type,chordName,poolNotes};
-
-  document.getElementById('g3-qnum').textContent=qNum;
-  document.getElementById('g3-score').textContent=score;
-  document.getElementById('g3-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  document.getElementById('g3-prog').style.width=((qNum-1)/TOTAL*100)+'%';
-  document.getElementById('g3-feedback').textContent='';
-  document.getElementById('g3-feedback').className='feedback-msg';
-  document.getElementById('g3-badge').innerHTML=badgeHTML(currentLevel);
-  document.getElementById('g3-chord-name').textContent=chordName;
-  document.getElementById('g3-chord-type').textContent='Acorde '+type+' — '+sc.name+' ('+ROMANS[rootDeg]+')';
-  document.getElementById('g3-check').disabled=true;
-
-  // Slots vacíos
-  for(let i=0;i<3;i++){
-    const sl=document.getElementById('slot'+i);
-    sl.className='triad-slot';
-    sl.innerHTML=['<span class="slot-label">Raíz</span>','<span class="slot-label">3ª</span>','<span class="slot-label">5ª</span>'][i];
+  while(result.length < arr.length){
+    let candidates = keys.filter(k => groups[k].length > 0 && k !== lastChar);
+    if(candidates.length === 0){
+      candidates = keys.filter(k => groups[k].length > 0);
+    }
+    let maxCount = 0;
+    candidates.forEach(k => { if(groups[k].length > maxCount) maxCount = groups[k].length; });
+    const topCandidates = candidates.filter(k => groups[k].length === maxCount);
+    const pick = topCandidates[Math.floor(Math.random() * topCandidates.length)];
+    const item = groups[pick].pop();
+    result.push(item);
+    lastChar = pick;
   }
+  return result;
+}
 
-  // Pool de notas
-  const pool_el=document.getElementById('g3-pool');
-  pool_el.innerHTML='';
-  poolNotes.forEach((note,i)=>{
-    const btn=document.createElement('button');
-    btn.className='pool-note'; btn.textContent=note; btn.id='pn-'+i;
-    btn.onclick=()=>g3SelectNote(note,i);
-    pool_el.appendChild(btn);
+let audioCtx = null;
+function getAudioCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  return audioCtx;
+}
+function beep(freq, dur, type, gainVal){
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.value = freq;
+  gain.gain.value = gainVal || 0.08;
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start();
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  osc.stop(ctx.currentTime + dur);
+}
+function sndCorrect(){ beep(660,0.12,'triangle',0.09); setTimeout(()=>beep(880,0.16,'triangle',0.09),90); }
+function sndWrong(){ beep(180,0.28,'sawtooth',0.07); }
+function sndTick(){ beep(1000,0.05,'square',0.03); }
+function sndStart(){ beep(520,0.12,'triangle',0.07); }
+function sndSelect(){ beep(440,0.07,'sine',0.05); }
+
+function randomFrom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+const JOKES = [
+  "😅 Casi... pero \"casi\" no cuenta ni en herradura ni en trivia bíblica.",
+  "🐑 Esa oveja se perdió del rebaño en esa respuesta.",
+  "📖 Creo que alguien se saltó esa página en la Escuela Dominical...",
+  "😂 Ni Jonás anduvo tan perdido como esa respuesta.",
+  "🙈 Uy, esa te la tragó un pez grande (no una ballena 😉).",
+  "😬 Esa estuvo más torcida que el camino a Jericó.",
+  "🔥 Tranquilo, hasta Pedro negó tres veces y luego fue apóstol estrella.",
+  "🐐 Esa respuesta se fue de vacaciones sin avisar.",
+  "😅 Ok, esa ni con toda la sabiduría de Salomón.",
+  "🤔 Mmm, alguien necesita repasar un poquito más.",
+  "😆 Fallaste, pero con estilo, hay que admitirlo.",
+  "🫠 Esa se hundió más rápido que Pedro en el lago.",
+  "🙃 Esa respuesta anduvo dando vueltas como Israel en el desierto (40 años, ¿recuerdas?).",
+  "😵 Se te cruzaron los cables como a los constructores de Babel.",
+  "🐢 Esa fue más lenta que Jonás aceptando su misión.",
+  "🕊️ Se te escapó esa respuesta como la paloma del arca.",
+  "🙊 Ni lo digas fuerte, esa estuvo dudosa.",
+  "🌊 Esa se hundió más que el ejército egipcio en el Mar Rojo.",
+  "😴 ¿Te quedaste dormido como los discípulos en Getsemaní?",
+  "🧱 Esa respuesta se derrumbó como un muro... pero sin trompetas.",
+  "🍯 Dulce intento, pero no era la miel silvestre correcta.",
+  "😹 Ja, esa ni Sansón con toda su fuerza la levanta."
+];
+
+const PRAISE = [
+  "🔥 ¡Como todo un discípulo!",
+  "🚀 ¡Nivel Rey Salomón de sabiduría!",
+  "🎯 ¡Directo al blanco!",
+  "🙌 ¡Esa te la sabías al derecho y al revés!",
+  "⚡ ¡Rápido y certero!",
+  "😎 ¡Se nota que lees la Biblia!",
+  "🏆 ¡Ese sí que fue un golazo bíblico!",
+  "📖 ¡Esa te la enseñaron bien en la Escuela Dominical!",
+  "🐑 ¡Esa oveja no se pierde ni una!",
+  "💪 ¡Con la fe de David enfrentando a Goliat!",
+  "🌟 ¡Brillaste como la estrella de Belén!",
+  "🎉 ¡Aleluya, esa la clavaste!",
+  "🧠 ¡Cerebro nivel apóstol Pablo!",
+  "✨ ¡Sabiduría celestial activada!",
+  "🙏 ¡Amén a esa respuesta!",
+  "🦁 ¡Valiente como Daniel en el foso de los leones!",
+  "🐟 ¡Pescaste esa respuesta al primer intento!",
+  "🕊️ ¡Paz y acierto total!",
+  "📚 ¡Esa te la sabes de memoria!",
+  "💯 ¡Perfecto, ni Tomás hubiera dudado de esa!",
+  "🌿 ¡Fresco como un olivo bien plantado!",
+  "⭐ ¡Esa merece estrellita dorada!",
+  "🎊 ¡Wooo, qué crack bíblico!",
+  "🏹 ¡Flecha directa al centro!",
+  "🔑 ¡Tienes las llaves del conocimiento!",
+  "🕯️ ¡Iluminaste esa pregunta!",
+  "🐐 ¡Ni te hiciste bolas, directo la sacaste!",
+  "🥇 ¡Medalla de oro bíblica!",
+  "🍞 ¡Multiplicaste tus aciertos como los panes!",
+  "🌊 ¡Cruzaste esa pregunta como el Mar Rojo!",
+  "🏔️ ¡Firme como el monte Sinaí!",
+  "😇 ¡Angelicalmente correcto!",
+  "🎓 ¡Ya te puedes graduar de la Escuela Dominical!",
+  "🌅 ¡Empezaste con el pie derecho!",
+  "🙆 ¡Así se responde, sin dudar!",
+  "🐣 ¡Del cascarón directo a la sabiduría!",
+  "🎶 ¡Esa respuesta suena a alabanza!",
+  "🛡️ ¡Blindado en conocimiento bíblico!",
+  "🚦 ¡Luz verde, siguiente pregunta!",
+  "🌻 ¡Floreciste en esa respuesta!",
+  "🧭 ¡Rumbo correcto, capitán!",
+  "🐝 ¡Ocupado como abeja... y acertado!",
+  "🎈 ¡Esa fue de fiesta!",
+  "🏅 ¡Otro punto para el marcador celestial!",
+  "🌈 ¡Después de la duda, siempre el acierto!",
+  "🥳 ¡Celebra, esa la tenías clarita!",
+  "🦅 ¡Volaste alto con esa respuesta, como las águilas de Isaías!",
+  "🍇 ¡Fruto del buen estudio!",
+  "🔔 ¡Suena la campana del acierto!",
+  "👑 ¡Respuesta digna de un rey!"
+];
+
+const TRICK_WIN = [
+  "🪤 ¡Era pregunta TRAMPA y no caíste! Ninja bíblico certificado.",
+  "🪤 ¡Trampa detectada y esquivada! Nada se te escapa.",
+  "🪤 Esa era de las tramposas... ¡y la esquivaste como pro!"
+];
+const TRICK_LOSE = [
+  "🪤 ¡Era pregunta TRAMPA! Caíste como casi todo el grupo, tranquilo.",
+  "🪤 Trampa clásica... casi nadie se la sabe a la primera.",
+  "🪤 Te atrapó la trampa, pero ahora ya no te va a agarrar de nuevo."
+];
+
+const JOKES_TIER2 = [
+  "😂 Dos seguidas... ¿esto es trivia o lotería?",
+  "🎲 ¿Estás adivinando o tirando dados? Vamos con la siguiente.",
+  "🐣 Tranquilo, ya vas a agarrar el ritmo.",
+  "📉 Racha de fallos activada. A ver si la rompes ya.",
+  "😅 Dos en fila... el rebaño te está esperando para explicarte.",
+  "🙃 Ok, ok, esa racha necesita un milagro."
+];
+const JOKES_TIER3 = [
+  "🚨 Alerta: tres fallos seguidos. Alguien llame a un pastor de emergencia.",
+  "😭 Ya hasta la Biblia se está preocupando por ti.",
+  "🔥 Esto ya no es racha, esto es una sequía bíblica.",
+  "🐑 Creo que esta oveja necesita que la carguen de vuelta al rebaño.",
+  "📚 Después de esto hay que leer un capítulo completo, ¿eh?",
+  "😂 A este paso vamos a tener que orar por tu puntaje."
+];
+
+const el = id => document.getElementById(id);
+
+const shapes = [
+  '<svg class="shape" viewBox="0 0 24 24"><polygon points="12,3 21,20 3,20" fill="#fff"/></svg>',
+  '<svg class="shape" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="#fff"/></svg>',
+  '<svg class="shape" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#fff"/></svg>',
+  '<svg class="shape" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="#fff"/></svg>'
+];
+
+function bibleSticker(level){
+  const cfg = {
+    1: {
+      browL:'M40,66 Q52,58 62,64', browR:'M98,64 Q108,58 120,66',
+      mouth:'M64,132 Q80,140 96,132',
+      eyeR:12, pupilDy:2, tears:'', arm:8
+    },
+    2: {
+      browL:'M38,68 Q52,54 63,63', browR:'M97,63 Q108,54 122,68',
+      mouth:'M60,130 Q80,150 100,130',
+      eyeR:11, pupilDy:3, tears:'<ellipse cx="55" cy="104" rx="4" ry="7" fill="#5AA9E6"/>',
+      arm:16
+    },
+    3: {
+      browL:'M36,70 Q52,50 64,62', browR:'M96,62 Q108,50 124,70',
+      mouth:'M54,126 Q80,164 106,126',
+      eyeR:10, pupilDy:4,
+      tears:'<ellipse cx="54" cy="102" rx="4.5" ry="8" fill="#5AA9E6"/><ellipse cx="46" cy="118" rx="3" ry="5" fill="#5AA9E6"/><ellipse cx="126" cy="102" rx="4.5" ry="8" fill="#5AA9E6"/><ellipse cx="134" cy="118" rx="3" ry="5" fill="#5AA9E6"/>',
+      arm:26
+    }
+  }[level] || {};
+
+  return `<svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="120" x2="8" y2="${138+cfg.arm}" stroke="#3f2c17" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="8" cy="${138+cfg.arm}" r="9" fill="#F1E9D8" stroke="#3f2c17" stroke-width="3"/>
+    <line x1="130" y1="120" x2="152" y2="${138+cfg.arm}" stroke="#3f2c17" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="152" cy="${138+cfg.arm}" r="9" fill="#F1E9D8" stroke="#3f2c17" stroke-width="3"/>
+    <rect x="24" y="14" width="112" height="168" rx="16" fill="#6B4A2B" stroke="#3f2c17" stroke-width="3"/>
+    <rect x="126" y="20" width="7" height="156" rx="3" fill="#EFE3C8"/>
+    <rect x="38" y="52" width="8" height="36" fill="#D4AF37"/>
+    <rect x="28" y="64" width="28" height="8" fill="#D4AF37"/>
+    <circle cx="63" cy="96" r="${cfg.eyeR}" fill="#fff"/>
+    <circle cx="109" cy="96" r="${cfg.eyeR}" fill="#fff"/>
+    <circle cx="63" cy="${96+cfg.pupilDy}" r="5" fill="#231a10"/>
+    <circle cx="109" cy="${96+cfg.pupilDy}" r="5" fill="#231a10"/>
+    <path d="${cfg.browL}" stroke="#231a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="${cfg.browR}" stroke="#231a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="${cfg.mouth}" stroke="#231a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+    ${cfg.tears}
+  </svg>`;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  el(id).classList.add('active');
+}
+
+/* ============ HUB ============ */
+document.querySelectorAll('.game-card').forEach(card => {
+  card.addEventListener('click', () => {
+    sndSelect();
+    openStart(card.dataset.game);
   });
+});
 
-  showScreen('screen-g3');
+function openStart(gameKey){
+  activeGame = gameKey;
+  const g = G();
+  el('startEyebrow').textContent = g.eyebrow;
+  el('startTitle').innerHTML = g.title.split("\n").join("<br>");
+  el('startSub').textContent = g.subtitle;
+  el('metaPills').innerHTML = g.pills.map(p => `<span class="pill">${p}</span>`).join('');
+  el('startJoke').textContent = randomFrom(g.startJokes);
+  el('startLbTitle').textContent = "🏆 TOP 3 · " + (g.emojiMode ? "MODO EMOJI" : "TRIVIA BÍBLICA");
+  el('nameInput').value = "";
+  loadLeaderboard(g.collection, el('startLbList'), true);
+  showScreen('start');
 }
 
-function g3SelectNote(note,poolIdx){
-  if(answered) return;
-  // Busca primer slot vacío
-  const emptySlot=g3Slots.indexOf(null);
-  if(emptySlot===-1) return;
-  // Verifica que la nota no esté ya en slots
-  if(g3Slots.includes(note)) return;
-  g3Slots[emptySlot]=note;
-  const sl=document.getElementById('slot'+emptySlot);
-  sl.className='triad-slot filled';
-  const labels=['<span class="slot-label">Raíz</span>','<span class="slot-label">3ª</span>','<span class="slot-label">5ª</span>'];
-  sl.innerHTML=note+labels[emptySlot];
-  document.getElementById('pn-'+poolIdx).classList.add('used-note');
-  if(g3Slots.every(s=>s!==null)) document.getElementById('g3-check').disabled=false;
+el('backFromStart').addEventListener('click', () => showScreen('hub'));
+el('menuBtn').addEventListener('click', () => showScreen('hub'));
+
+/* ============ HISTORIAL ============ */
+const hist = { game:"trivia", sort:"recent", search:"", data:{ trivia:null, emoji:null }, online:true };
+
+el('openHistoryBtn').addEventListener('click', () => { sndSelect(); openHistory("trivia"); });
+el('endHistoryBtn').addEventListener('click', () => openHistory(activeGame));
+el('backFromHistory').addEventListener('click', () => showScreen('hub'));
+
+el('histGameSeg').querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => { setHistGame(b.dataset.g); loadHistory(); });
+});
+el('histSortSeg').querySelectorAll('button').forEach(b => {
+  b.addEventListener('click', () => {
+    hist.sort = b.dataset.s;
+    el('histSortSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    renderHistory();
+  });
+});
+el('histSearch').addEventListener('input', e => { hist.search = e.target.value.trim().toLowerCase(); renderHistory(); });
+
+function setHistGame(g){
+  hist.game = g;
+  el('histGameSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.g === g));
 }
 
-function removeFromSlot(i){
-  if(answered||g3Slots[i]===null) return;
-  const note=g3Slots[i];
-  g3Slots[i]=null;
-  const sl=document.getElementById('slot'+i);
-  sl.className='triad-slot';
-  const labels=['<span class="slot-label">Raíz</span>','<span class="slot-label">3ª</span>','<span class="slot-label">5ª</span>'];
-  sl.innerHTML=labels[i];
-  // Reactiva la nota en el pool
-  document.querySelectorAll('.pool-note').forEach(btn=>{if(btn.textContent===note)btn.classList.remove('used-note');});
-  document.getElementById('g3-check').disabled=true;
+function openHistory(gameKey){
+  setHistGame(gameKey || "trivia");
+  hist.data = { trivia:null, emoji:null };   // siempre refresca al abrir
+  el('histSearch').value = ""; hist.search = "";
+  showScreen('history');
+  loadHistory();
 }
 
-function g3Check(){
-  if(answered) return; answered=true;
-  document.getElementById('g3-check').disabled=true;
-  document.querySelectorAll('.pool-note').forEach(b=>b.disabled=true);
-  const correct3=currentQ.correctTriad;
-  // El orden no importa — solo que las 3 notas estén
-  const ok=g3Slots.every(n=>correct3.includes(n))&&correct3.every(n=>g3Slots.includes(n));
-  const fb=document.getElementById('g3-feedback');
-  if(ok){
-    for(let i=0;i<3;i++){const sl=document.getElementById('slot'+i);sl.style.background='linear-gradient(135deg,#059669,#34d399)';sl.style.borderColor='#34d399';}
-    const pts=currentLevel==='easy'?10:currentLevel==='medium'?20:30;
-    score+=pts; correct++;
-    fb.textContent='✅ ¡Correcto! La tríada es '+correct3.join(' - ')+' +'+pts+' pts';
-    fb.className='feedback-msg correct';
+async function loadHistory(){
+  const key = hist.game;
+  if(hist.data[key]){ renderHistory(); return; }
+  el('histList').innerHTML = '<div class="hist-empty">Cargando historial...</div>';
+  let entries = [];
+  hist.online = false;
+  if(db){
+    try{
+      const snap = await db.collection(GAMES[key].collection).orderBy('ts','desc').limit(1000).get();
+      entries = snap.docs.map(d => d.data());
+      hist.online = true;
+    }catch(e){
+      console.warn("No se pudo leer el historial:", e);
+    }
+  }
+  if(!hist.online){
+    entries = (window.__histFallback[key] || []).slice();
+  }
+  hist.data[key] = entries;
+  if(hist.game === key) renderHistory();
+}
+
+function fmtDate(ts){
+  if(!ts) return "Sin fecha";
+  try{
+    return new Date(ts).toLocaleString('es-CR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }catch(e){ return new Date(ts).toLocaleString(); }
+}
+function normName(n){ return (n || "Anónimo").trim().toLowerCase(); }
+
+function renderHistory(){
+  const all = hist.data[hist.game] || [];
+  const listEl = el('histList');
+
+  // estadísticas generales (sin filtrar)
+  const players = new Set(all.map(e => normName(e.name)));
+  el('hsGames').textContent = all.length;
+  el('hsPlayers').textContent = players.size;
+  el('hsBest').textContent = all.length ? Math.max(...all.map(e => e.points || 0)) : 0;
+
+  let rows = all.filter(e => !hist.search || normName(e.name).includes(hist.search));
+  const medals = ['🥇','🥈','🥉'];
+  let html = "";
+
+  if(hist.sort === "player"){
+    const map = {};
+    rows.forEach(e => {
+      const k = normName(e.name);
+      if(!map[k]) map[k] = { name:e.name || "Anónimo", games:0, best:0, sum:0, last:0 };
+      const p = map[k];
+      p.games++; p.best = Math.max(p.best, e.points || 0); p.sum += (e.points || 0);
+      p.last = Math.max(p.last, e.ts || 0);
+    });
+    const list = Object.values(map).sort((a,b) => b.best - a.best || b.games - a.games);
+    html = list.map((p, i) => `
+      <div class="hist-row">
+        <div class="hist-pos">${medals[i] || (i+1)}</div>
+        <div class="hist-main">
+          <div class="hist-name">${escapeHtml(p.name)}</div>
+          <div class="hist-meta">${p.games} ${p.games === 1 ? "partida" : "partidas"} · promedio ${Math.round(p.sum / p.games)} pts · última: ${fmtDate(p.last)}</div>
+        </div>
+        <div class="hist-pts">${p.best}<small>mejor</small></div>
+      </div>`).join('');
   } else {
-    for(let i=0;i<3;i++){const sl=document.getElementById('slot'+i);sl.style.background='linear-gradient(135deg,#be123c,#f43f5e)';sl.style.borderColor='#f43f5e';}
-    lives--; wrong++;
-    fb.textContent='❌ Era: '+correct3.join(' - ');
-    fb.className='feedback-msg wrong';
+    rows = rows.slice().sort(hist.sort === "score"
+      ? (a,b) => (b.points||0) - (a.points||0) || (a.ts||0) - (b.ts||0)
+      : (a,b) => (b.ts||0) - (a.ts||0));
+    html = rows.map((e, i) => `
+      <div class="hist-row">
+        <div class="hist-pos">${hist.sort === "score" ? (medals[i] || (i+1)) : (i+1)}</div>
+        <div class="hist-main">
+          <div class="hist-name">${escapeHtml(e.name || "Anónimo")}</div>
+          <div class="hist-meta">${e.correct ?? "?"}/${e.total ?? "?"} correctas · ${fmtDate(e.ts)}</div>
+        </div>
+        <div class="hist-pts">${e.points || 0}<small>pts</small></div>
+      </div>`).join('');
   }
-  document.getElementById('g3-score').textContent=score;
-  document.getElementById('g3-lives').textContent=lives>0?'❤️'.repeat(lives):'💀';
-  setTimeout(()=>{if(lives<=0){showResult(correct,'✅ Correctas');}else{g3Next();}},2500);
+
+  listEl.innerHTML = html || `<div class="hist-empty">${all.length ? "Nadie coincide con esa búsqueda" : "Aún no hay partidas registradas"}</div>`;
+  el('histNote').textContent = hist.online
+    ? "Historial en la nube · Red +13"
+    : "Sin conexión a la nube · mostrando solo las partidas de esta sesión";
 }
+
+el('startBtn').addEventListener('click', () => {
+  playerName = el('nameInput').value.trim();
+  current = 0; correctCount = 0; points = 0; streak = 0; bestStreak = 0; wrongStreak = 0; lifelineUsed = false;
+  correctPerLevel = [0,0,0,0,0];
+  const g = G();
+  g.questions = g.shuffleNoRepeat ? shuffleAvoidingRepeats(g.baseQuestions) : g.baseQuestions;
+  sndStart();
+  showScreen('quiz');
+  loadQuestion();
+});
+
+function getLevelIndex(qIndex){
+  const g = G();
+  return Math.min(Math.floor(qIndex / g.perLevel), g.levels.length - 1);
+}
+
+function updateLevelUI(qIndex){
+  const g = G();
+  const li = getLevelIndex(qIndex);
+  const level = g.levels[li];
+  el('levelBadge').textContent = level.emoji + " " + level.title;
+  const barWrap = el('xpBar');
+  barWrap.innerHTML = "";
+  g.levels.forEach((lv, i) => {
+    const seg = document.createElement('div');
+    seg.className = "xp-seg" + (i === li ? " current" : "");
+    const fill = document.createElement('div');
+    fill.className = "xp-fill";
+    fill.style.width = (correctPerLevel[i] / g.perLevel * 100) + "%";
+    seg.appendChild(fill);
+    barWrap.appendChild(seg);
+  });
+}
+
+function showLevelUp(qIndex){
+  const g = G();
+  const level = g.levels[getLevelIndex(qIndex)];
+  const overlay = el('levelUpOverlay');
+  el('levelUpEmoji').textContent = level.emoji;
+  el('levelUpTitle').textContent = level.title;
+  overlay.classList.add('show');
+  beep(700,0.12,'triangle',0.08);
+  setTimeout(()=>beep(950,0.14,'triangle',0.08),110);
+  setTimeout(()=>beep(1200,0.18,'triangle',0.08),230);
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    loadQuestion();
+  }, 2000);
+}
+
+function loadQuestion(){
+  const g = G();
+  const item = g.questions[current];
+  answered = false;
+  updateLevelUI(current);
+  el('qcount').textContent = (current+1) + " / " + g.questions.length;
+  el('progressFill').style.width = ((current)/g.questions.length*100) + "%";
+  el('scoreBadge').textContent = points + " pts";
+  el('qtext').textContent = item.q;
+  el('qcard').classList.toggle('emoji-mode', !!g.emojiMode);
+  el('feedback').classList.remove('show');
+  el('nextBtn').disabled = true;
+  el('nextBtn').textContent = current === g.questions.length - 1 ? "Ver resultado" : "Siguiente";
+  el('pointsPopup').classList.remove('show');
+  updateStreakBadge();
+
+  const lifelineBtn = el('lifelineBtn');
+  lifelineBtn.style.display = lifelineUsed ? "none" : "inline-flex";
+  lifelineBtn.disabled = false;
+
+  const optionsWrap = el('options');
+  optionsWrap.innerHTML = "";
+  item.opts.forEach((text, i) => {
+    const btn = document.createElement('button');
+    btn.className = "opt o" + i;
+    btn.dataset.idx = i;
+    btn.innerHTML = shapes[i] + "<span>" + text + "</span>";
+    btn.addEventListener('click', () => selectAnswer(i));
+    optionsWrap.appendChild(btn);
+  });
+
+  startTimer(item.time);
+}
+
+function updateStreakBadge(){
+  const badge = el('streakBadge');
+  if(streak >= 2){
+    badge.textContent = "🔥 Racha x" + streak;
+    badge.classList.add('show');
+  } else {
+    badge.classList.remove('show');
+  }
+}
+
+function useLifeline(){
+  if(lifelineUsed || answered) return;
+  lifelineUsed = true;
+  const g = G();
+  const item = g.questions[current];
+  const wrongIdx = [0,1,2,3].filter(i => i !== item.correct);
+  wrongIdx.sort(() => Math.random() - 0.5);
+  const toHide = wrongIdx.slice(0,2);
+  toHide.forEach(i => {
+    const btn = document.querySelector('.opt[data-idx="'+i+'"]');
+    if(btn){ btn.disabled = true; btn.classList.add('opt-hidden'); }
+  });
+  el('lifelineBtn').style.display = "none";
+  beep(760,0.08,'square',0.05);
+}
+
+function startTimer(qTime){
+  clearInterval(timer);
+  timeLeft = qTime;
+  const fill = el('timerFill');
+  fill.style.background = 'var(--orange)';
+  fill.style.transition = "none";
+  fill.style.width = "100%";
+  requestAnimationFrame(() => {
+    fill.style.transition = `width ${qTime}s linear`;
+    fill.style.width = "0%";
+  });
+  timer = setInterval(() => {
+    timeLeft--;
+    if(timeLeft <= 3 && timeLeft > 0){
+      fill.style.background = 'var(--terracotta)';
+      sndTick();
+    }
+    if(timeLeft <= 0){
+      clearInterval(timer);
+      selectAnswer(-1);
+    }
+  }, 1000);
+}
+
+function selectAnswer(choice){
+  if(answered) return;
+  answered = true;
+  clearInterval(timer);
+  el('lifelineBtn').disabled = true;
+  const g = G();
+  const item = g.questions[current];
+  const buttons = document.querySelectorAll('.opt');
+  buttons.forEach((b) => {
+    b.disabled = true;
+    const i = Number(b.dataset.idx);
+    if(i === item.correct) b.classList.add('correct');
+    else if(i === choice) b.classList.add('wrong');
+    else b.classList.add('wrong');
+  });
+
+  const correct = choice === item.correct;
+  let earned = 0;
+
+  if(correct){
+    correctCount++;
+    streak++;
+    wrongStreak = 0;
+    bestStreak = Math.max(bestStreak, streak);
+    const li = getLevelIndex(current);
+    correctPerLevel[li] = Math.min(g.perLevel, correctPerLevel[li] + 1);
+    updateLevelUI(current);
+    const ratio = Math.max(0, timeLeft / item.time);
+    const base = Math.round(500 + 500 * ratio);
+    const streakBonus = streak >= 3 ? Math.min((streak - 2) * 50, 300) : 0;
+    earned = base + streakBonus;
+    points += earned;
+    sndCorrect();
+  } else {
+    streak = 0;
+    wrongStreak++;
+    sndWrong();
+    el('app').classList.remove('shake');
+    void el('app').offsetWidth;
+    el('app').classList.add('shake');
+  }
+
+  updateStreakBadge();
+  el('scoreBadge').textContent = points + " pts";
+
+  const popup = el('pointsPopup');
+  popup.textContent = correct ? ("+" + earned) : "+0";
+  popup.className = "points-popup show " + (correct ? "pop-good" : "pop-bad");
+  void popup.offsetWidth;
+
+  const fb = el('feedback');
+  const sticker = el('failSticker');
+  let headline;
+  if(item.trick){
+    headline = correct ? randomFrom(TRICK_WIN) : randomFrom(TRICK_LOSE);
+  } else if(correct){
+    headline = randomFrom(PRAISE);
+  } else if(wrongStreak >= 3){
+    headline = randomFrom(JOKES_TIER3);
+  } else if(wrongStreak === 2){
+    headline = randomFrom(JOKES_TIER2);
+  } else {
+    headline = randomFrom(JOKES);
+  }
+  el('feedbackIcon').textContent = correct ? "✓" : "✗";
+  el('feedbackText').innerHTML = "<strong>" + headline + "</strong><br>" + item.exp;
+  if(correct){
+    sticker.style.display = "none";
+  } else {
+    const sadLevel = Math.min(wrongStreak, 3);
+    sticker.innerHTML = bibleSticker(sadLevel);
+    sticker.style.display = "block";
+  }
+  fb.classList.add('show');
+  el('nextBtn').disabled = false;
+}
+
+el('lifelineBtn').addEventListener('click', useLifeline);
+
+el('nextBtn').addEventListener('click', () => {
+  const g = G();
+  current++;
+  if(current >= g.questions.length){
+    finishQuiz();
+  } else if(current % g.perLevel === 0){
+    showLevelUp(current);
+  } else {
+    loadQuestion();
+  }
+});
+
+function finishQuiz(){
+  const g = G();
+  el('progressFill').style.width = "100%";
+  showScreen('end');
+  animateCountUp('finalScore', points, 900);
+  el('finalCorrect').textContent = correctCount;
+  el('finalTotal').textContent = g.questions.length;
+  el('finalStreak').textContent = bestStreak;
+  el('endName').textContent = playerName ? ("¡BIEN HECHO, " + playerName.toUpperCase() + "!") : "¡BIEN HECHO!";
+  el('lbTitle').textContent = "TOP 3 · " + (g.emojiMode ? "MODO EMOJI" : "TRIVIA BÍBLICA");
+
+  const pct = correctCount / g.questions.length;
+  let rank, msg;
+  if(pct >= 0.8){ rank = "Oveja fiel y sabia"; msg = "Conoces bien la Palabra. ¡Sigue así, comparte lo que sabes con otros!"; }
+  else if(pct >= 0.5){ rank = "Buen conocimiento"; msg = "Vas por buen camino. Un poco más de lectura y dominarás cada historia."; }
+  else { rank = "Sigue explorando"; msg = "Este es el momento perfecto del año para leer más la Biblia. ¡Tú puedes!"; }
+  el('rankLabel').textContent = rank;
+  el('rankMsg').textContent = msg;
+
+  dropLeaves();
+  saveAndRenderLeaderboard();
+}
+
+function animateCountUp(id, target, duration){
+  const elx = el(id);
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    elx.textContent = Math.round(target * eased);
+    if(p < 1) requestAnimationFrame(tick);
+    else elx.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
+async function loadLeaderboard(collection, listEl, isStart){
+  let entries = [];
+  if(db){
+    try{
+      const snap = await db.collection(collection).orderBy('points','desc').limit(3).get();
+      entries = snap.docs.map(d => d.data());
+    }catch(e){
+      console.warn("No se pudo leer el ranking:", e);
+    }
+  }
+  if(entries.length === 0){
+    const key = collection === GAMES.emoji.collection ? "emoji" : "trivia";
+    entries = window.__lbFallback[key] || [];
+  }
+  renderLeaderboard(entries, listEl);
+}
+
+async function saveAndRenderLeaderboard(){
+  const g = G();
+  const noteEl = el('lbNote');
+  const listEl = el('lbList');
+  const nameForBoard = playerName || "Anónimo";
+  const fbKey = g.emojiMode ? "emoji" : "trivia";
+  let entries = [];
+
+  const record = { name: nameForBoard, points: points, correct: correctCount, total: g.questions.length, ts: Date.now() };
+  window.__histFallback[fbKey].push(record);   // copia local para el historial si no hay nube
+
+  if(db){
+    try{
+      await db.collection(g.collection).add(record);
+      const snap = await db.collection(g.collection).orderBy('points','desc').limit(3).get();
+      entries = snap.docs.map(d => d.data());
+      noteEl.textContent = "Ranking en la nube · Red +13";
+    }catch(e){
+      console.warn("Error guardando en Firebase:", e);
+      noteEl.textContent = "No se pudo conectar al ranking en línea";
+      db = null;
+    }
+  }
+
+  if(!db){
+    entries = window.__lbFallback[fbKey] || [];
+    entries.push({ ...record });
+    entries.sort((a,b) => (b.points - a.points) || (a.ts - b.ts));
+    entries = entries.slice(0, 3);
+    window.__lbFallback[fbKey] = entries;
+    noteEl.textContent = "Ranking de esta sesión (sin conexión a la nube)";
+  }
+
+  renderLeaderboard(entries, listEl);
+}
+
+function renderLeaderboard(entries, listEl){
+  listEl.innerHTML = "";
+  if(!entries || entries.length === 0){
+    listEl.innerHTML = '<div class="lb-empty">Aún no hay puntajes registrados</div>';
+    return;
+  }
+  const medals = ['🥇','🥈','🥉'];
+  entries.forEach((e, i) => {
+    const row = document.createElement('div');
+    row.className = 'lb-row';
+    row.innerHTML = `<div class="lb-medal">${medals[i] || (i+1)}</div><div class="lb-name">${escapeHtml(e.name)}</div><div class="lb-score">${e.points} pts</div>`;
+    listEl.appendChild(row);
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function dropLeaves(){
+  const app = document.querySelector('.app');
+  const colors = ['#6B7A3C','#9AA96B','#EC9227','#333D1C'];
+  for(let i=0;i<16;i++){
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.style.left = Math.random()*100 + "%";
+    leaf.style.animationDelay = (Math.random()*0.6) + "s";
+    leaf.style.color = colors[i % colors.length];
+    leaf.textContent = "🌿";
+    app.appendChild(leaf);
+    setTimeout(() => leaf.remove(), 3200);
+  }
+}
+
+el('restartBtn').addEventListener('click', () => {
+  showScreen('start');
+  const g = G();
+  el('startJoke').textContent = randomFrom(g.startJokes);
+  el('nameInput').value = playerName;
+  loadLeaderboard(g.collection, el('startLbList'), true);
+});
 </script>
+
 </body>
 </html>
